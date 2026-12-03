@@ -3,9 +3,9 @@
 ## Datum : 2026-12-03
 ### Medlem:Barris, Noa, Viktor, Ignacio, Khilkhil Frånvarande: Dante Sjuk: Morgan
 
-**Produktmål:** En webbsida (Flask) där användaren kan handla mynt och får ett beräknat totalvärde i vald valuta, baserat på aktuell växelkurs från ett API.
+**Produktmål:** En webbsida (Flask) där användaren kan handla mynt och får ett beräknat totalvärde i vald valuta, baserat på aktuell växelkurs(för silver) genom att webscraping(hitta information direkt från ur websidan HTML).
 
-API = "länken"
+Webscraping  = "https://www.libertysilver.se/"
 
 ---
 
@@ -24,20 +24,25 @@ API = "länken"
 - Victor, Noah, Barris 
 
 | **Daily Scrum** | Max 15 min, utvecklarna: *Vad gjorde jag? Vad gör jag nu? Finns hinder?* |
+```
+|Vad gjorde jag?|Svar:|
+|Vad gör jag nu?|Svar:|
+|Finns det hinder?|Svar:|
+```
 
 ## Tillfällen (7 st)
-
+```
 | # | Datum | Tid | Fokus (preliminärt) |
 Uppstart: repo, Flask, Trello, backlogg |
 |---|---|---|---|
-| 1 | _ÅÅÅÅ-MM-DD_ | _hh:mm–hh:mm_ | 
-| 2 | | | Beräkningsfunktion + tester |
-| 3 | | | Valuta-API + validering |
-| 4 | | | Mynt-sidan (formulär + resultat) |
-| 5 | | | Cache + felhantering |
-| 6 | | | Integrationstester, buggfixar |
-| 7 | | | Demo, review och retrospektiv |
-
+| 1 | 2026-12-03 | kl 10 | Plannering , Trello, backlog |
+| 2 | 2026-12-07|kl 10 | Beräkningsfunktion + tester |
+| 3 | 2026-12-08 | kl 10| Valuta-webscraping + validering |
+| 4 | 2026-12-10|kl 10 | Mynt-sidan (formulär + resultat) |
+| 5 | 2026-12-11 |kl 10 | Cache + felhantering |
+| 6 | 2026-12-14|kl 10 | Integrationstester, buggfixar |
+| 7 | 2026-12-15|kl 10 | Demo, review och retrospektiv |
+```
 ---
 
 ## Parametrar (API-anrop / formulär)
@@ -68,11 +73,11 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 | 2 | MS-02 | Sätta upp Trello-board (To do / In progress / Done) | Must | S |
 | 3 | MS-03 | Implementera beräkningsfunktionen `total_värde` | Must | S |
 | 4 | MS-04 | Enhetstester för beräkningen (pytest) | Must | S |
-| 5 | MS-05 | Hämta växelkurs från valuta-API | Must | M |
+| 5 | MS-05 | Hämta växelkurs från valuta-webscaping | Must | M |
 | 6 | MS-06 | Validera inparametrar | Must | M |
 | 7 | MS-07 | Mynt-sidan: formulär och resultatvisning | Must | M |
 | 8 | MS-08 | Cache för växelkurser | Should | M |
-| 9 | MS-09 | Felhantering när API:t inte svarar | Should | S |
+| 9 | MS-09 | Felhantering när hemsidan inte svarar | Should | S |
 | 10 | MS-10 | JSON-endpoint `/api/mynt` | Should | M |
 | 11 | MS-11 | Integrationstester med mockat API | Should | M |
 | 12 | MS-12 | Använda aktuellt år i stället för hårdkodat 2026 | Could | S |
@@ -106,11 +111,14 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 - [ ] Test för gränsfall (antal = 0, vikt = 0)
 - [ ] Alla tester passerar med `pytest`
 
-### MS-05 – Valuta-API
-*Som användare vill jag att värdet räknas i min valuta så att resultatet blir relevant.*
-- [ ] Ett gratis valuta-API valt och dokumenterat i README
-- [ ] API-nyckel sparas i miljövariabel, inte i koden
-- [ ] Funktion som returnerar växelkurs för en given valutakod
+### MS-05 – Web scraping av källsidan
+*Som användare vill jag att värdet bygger på aktuella siffror så att resultatet blir relevant.*
+- [ ] Källsidans URL dokumenterad i README
+- [ ] Kontrollerat att scraping är tillåten (sidans villkor och `robots.txt`)
+- [ ] Sidan hämtas med `requests` och läses med `BeautifulSoup`
+- [ ] Rätt HTML-element identifierat (t.ex. via "Inspektera" i webbläsaren) och dokumenterat
+- [ ] Funktion som returnerar värdet som `float` för en given valuta
+- [ ] Skrapningskoden ligger i en egen modul, skild från beräkningen
 
 ### MS-06 – Validering
 *Som användare vill jag få tydliga felmeddelanden så att jag förstår vad jag skrivit fel.*
@@ -130,12 +138,14 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 *Som användare vill jag att sidan svarar snabbt så att jag inte behöver vänta på API:t varje gång.*
 - [ ] Växelkurser sparas i cache (t.ex. Flask-Caching eller en enkel dict med tidsstämpel)
 - [ ] Cachen gäller en bestämd tid (t.ex. 1 timme)
-- [ ] Upprepade anrop med samma valuta anropar inte API:t igen?
+- [ ] Upprepade anrop med samma valuta, webscraping? 
 
-### MS-09 – Felhantering för API
-*Som användare vill jag få ett vänligt meddelande om valutatjänsten inte fungerar.*
-- [ ] Timeout på API-anropet
-- [ ] Senast cachade kurs används om den finns
+### MS-09 – Felhantering vid scraping
+*Som användare vill jag få ett vänligt meddelande om värdena inte går att hämta.*
+- [ ] Timeout på hämtningen
+- [ ] Hanterar att elementet saknas (källsidan har ändrat sin HTML)
+- [ ] Hanterar att texten inte går att göra om till tal (t.ex. "12,50 kr" → 12.5)
+- [ ] Senast cachade värde används om det finns
 - [ ] Annars visas ett tydligt felmeddelande
 
 ### MS-10 – JSON-endpoint
@@ -145,7 +155,8 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 - [ ] Felaktiga parametrar ger statuskod 400 med felmeddelande
 
 ### MS-11 – Integrationstester
-- [ ] Valuta-API:t mockas i testerna
+- [ ] En kopia av källsidans HTML sparas i `tests/` och används i testerna (ingen nätverkstrafik)
+- [ ] Test att skrapningen hittar rätt värde i den sparade filen
 - [ ] Test av formulärflödet och JSON-endpointen
 
 ### MS-12 – Dynamiskt år
@@ -168,7 +179,7 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 1. **`ålder`** – är det myntets ålder i år eller tillverkningsår? Formeln `2026 − ålder` fungerar bara om det är **årtal**. Svar: 
 2. **`penning`** – vad är grundvärdet som multipliceras med växelkursen? Pris per gram (t.ex. metallpris)? Svar:
 3. **Enheter** – formeln blandar värde (valuta) med ålderstillägg `× 10`. Ska tillägget också räknas om till vald valuta? Svar: 
-4. **Cache** – ska den bara gälla växelkurser från API:t (antagande i MS-08)? Svar: Ja
+4. **Cache** – ska den bara gälla växelkurser från webscraping (antagande i MS-08)? Svar: Ja
 5. **Testramverk** – pytest eller unittest? (Antagande: pytest) 
 Svar: beror på aktuella Python versioner som gruppen har. 
 6. **Datum och tider** för de 7 tillfällena behöver fyllas i. Svar: Ja, Avklarat. 
