@@ -89,25 +89,25 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 
 ## Stories i detalj
 
-### MS-01 – Flask-projekt och repo
+### MS-01 – Flask-projekt och repo(x)
 *Som utvecklare vill jag ha ett gemensamt Flask-projekt så att alla kan arbeta i samma kodbas.*
 - [ ] Repo skapat, alla i teamet har åtkomst
 - [ ] `requirements.txt` med Flask (och pytest)
 - [ ] Startsidan går att köra lokalt med `flask run`
 - [ ] README med instruktioner för att starta projektet
 
-### MS-02 – Trello-board
+### MS-02 – Trello-board (x)
 *Som team vill vi ha en tavla så att vi ser vem som gör vad.*
 - [ ] Kolumner: Backlog, To do, In progress, Done
 - [ ] Alla stories i denna backlogg finns som kort
 
-### MS-03 – Beräkningsfunktion
+### MS-03 – Beräkningsfunktion (x)
 *Som användare vill jag få ett totalvärde så att jag vet vad mina mynt är värda.*
 - [ ] Funktion `berakna_total_varde(antal, kurs, vikt, alder)` i egen modul
 - [ ] Följer formeln ovan
 - [ ] Ingen Flask-kod i funktionen (lätt att testa)
 
-### MS-04 – Enhetstester
+### MS-04 – Enhetstester (x)
 *Som utvecklare vill jag ha tester så att jag vet att beräkningen stämmer.*
 - [ ] Minst 3 testfall med kända svar
 - [ ] Test för gränsfall (antal = 0, vikt = 0)
@@ -166,6 +166,7 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 
 ### MS-13 – Driftsättning
 - [ ] Sidan nås via en publik URL? Osäker om detta behövs
+
 
 ---
 
