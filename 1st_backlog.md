@@ -30,13 +30,13 @@ API = "länken"
 | # | Datum | Tid | Fokus (preliminärt) |
 Uppstart: repo, Flask, Trello, backlogg |
 |---|---|---|---|
-| 1 | _ÅÅÅÅ-MM-DD_ | _hh:mm–hh:mm_ | 
-| 2 | | | Beräkningsfunktion + tester |
-| 3 | | | Valuta-API + validering |
-| 4 | | | Mynt-sidan (formulär + resultat) |
-| 5 | | | Cache + felhantering |
-| 6 | | | Integrationstester, buggfixar |
-| 7 | | | Demo, review och retrospektiv |
+| 1 | 2026-12-03 | kl 10 | Plannering , Trello, backlog |
+| 2 | 2026-12-07|kl 10 | Beräkningsfunktion + tester |
+| 3 | 2026-12-08 | kl 10| Valuta-API + validering |
+| 4 | 2026-12-10|kl 10 | Mynt-sidan (formulär + resultat) |
+| 5 | 2026-12-11 |kl 10 | Cache + felhantering |
+| 6 | 2026-12-14|kl 10 | Integrationstester, buggfixar |
+| 7 | 2026-12-15|kl 10 | Demo, review och retrospektiv |
 
 ---
 
