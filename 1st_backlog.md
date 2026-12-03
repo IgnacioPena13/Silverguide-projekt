@@ -179,7 +179,7 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 1. **`ålder`** – är det myntets ålder i år eller tillverkningsår? Formeln `2026 − ålder` fungerar bara om det är **årtal**. Svar: 
 2. **`penning`** – vad är grundvärdet som multipliceras med växelkursen? Pris per gram (t.ex. metallpris)? Svar:
 3. **Enheter** – formeln blandar värde (valuta) med ålderstillägg `× 10`. Ska tillägget också räknas om till vald valuta? Svar: 
-4. **Cache** – ska den bara gälla växelkurser från API:t (antagande i MS-08)? Svar: Ja
+4. **Cache** – ska den bara gälla växelkurser från webscraping (antagande i MS-08)? Svar: Ja
 5. **Testramverk** – pytest eller unittest? (Antagande: pytest) 
 Svar: beror på aktuella Python versioner som gruppen har. 
 6. **Datum och tider** för de 7 tillfällena behöver fyllas i. Svar: Ja, Avklarat. 
