@@ -5,7 +5,7 @@
 
 **Produktmål:** En webbsida (Flask) där användaren kan handla mynt och får ett beräknat totalvärde i vald valuta, baserat på aktuell växelkurs från ett API.
 
-API = "länken"
+API eller webscraping  = "https://www.libertysilver.se/"
 
 ---
 
