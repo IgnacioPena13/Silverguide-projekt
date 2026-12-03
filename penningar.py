@@ -9,6 +9,31 @@ PENNINGAR_PER_VALÖR = {
 }
 
 
+def _tolka_heltal(valör_namn, råvärde):
+    if råvärde is None:
+        return 0
+    if isinstance(råvärde, bool):
+        raise ValueError(f"Ogiltigt värde för {valör_namn}: booleskt värde ({råvärde}) stöds inte.")
+    if isinstance(råvärde, float):
+        raise ValueError(f"Ogiltigt värde för {valör_namn}: ange ett heltal, inte ett flyttal ({råvärde}).")
+    if isinstance(råvärde, int):
+        antal = råvärde
+    elif isinstance(råvärde, str):
+        städad = råvärde.strip()
+        if städad == "":
+            return 0
+        try:
+            antal = int(städad)
+        except ValueError as exc:
+            raise ValueError(f"Ogiltigt värde för {valör_namn}: '{råvärde}' är inte ett giltigt heltal.") from exc
+    else:
+        raise ValueError(f"Ogiltigt värde för {valör_namn}: förväntade ett heltal, fick {type(råvärde).__name__}.")
+
+    if antal < 0:
+        raise ValueError(f"Antal för {valör_namn} kan inte vara negativt (fick {antal}).")
+    return antal
+
+
 def till_penningar(daler=0, mark=0, ferding=0, öre=0, örtug=0, fyrk=0, penning=0):
     valörer = {
         "daler": daler,
@@ -20,20 +45,15 @@ def till_penningar(daler=0, mark=0, ferding=0, öre=0, örtug=0, fyrk=0, penning
         "penning": penning,
     }
     totalt = 0
-    for namn, värde in valörer.items():
-        if värde is None or (isinstance(värde, str) and värde.strip() == ""):
-            antal = 0
-        else:
-            antal = int(värde)
-        if antal < 0:
-            raise ValueError(f"Antal för {namn} kan inte vara negativt (fick {antal}).")
+    for namn, råvärde in valörer.items():
+        antal = _tolka_heltal(namn, råvärde)
         totalt += antal * PENNINGAR_PER_VALÖR[namn]
     return totalt
 
 
 def fran_penningar(penningar):
     if isinstance(penningar, bool) or not isinstance(penningar, int):
-        raise TypeError("Antal penningar måste vara ett heltal.")
+        raise ValueError("Antal penningar måste vara ett heltal.")
     if penningar < 0:
         raise ValueError(f"Antal penningar kan inte vara negativt (fick {penningar}).")
 
