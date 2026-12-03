@@ -24,6 +24,9 @@ API eller webscraping  = "https://www.libertysilver.se/"
 - Victor, Noah, Barris 
 
 | **Daily Scrum** | Max 15 min, utvecklarna: *Vad gjorde jag? Vad gör jag nu? Finns hinder?* |
+|Vad gjorde jag?|Svar:|
+|Vad gör jag nu?|Svar:|
+|Finns det hinder?|Svar:|
 
 ## Tillfällen (7 st)
 
