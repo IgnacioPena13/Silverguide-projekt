@@ -1,0 +1,168 @@
+# Produktbacklogg – Mynt-sidan
+
+## Datum : 2026-12-03
+### Medlem:Barris, Noah, Viktor, Ignacio, Khilkhil Frånvarande: Dante
+
+**Produktmål:** En webbsida (Flask) där användaren anger uppgifter om mynt och får ett beräknat totalvärde i vald valuta, baserat på aktuell växelkurs från ett API.
+
+---
+
+## Roller och möten
+
+| Roll / möte | Ansvar / regel |
+|---|---|
+| **Product Owner (PO)** | Uppdaterar och prioriterar backloggen inför nästa tillfälle |
+- Khilkhil
+| **Scrum Master (SM)** | 15 min avstämning med PO inför varje tillfälle |
+- Ignacio
+| **Utvecklare** | Arbetar med sprintens stories |
+- Victor, Noah, Barris 
+| **Daily Scrum** | Max 15 min, utvecklarna: *Vad gjorde jag? Vad gör jag nu? Finns hinder?* |
+
+## Tillfällen (7 st)
+
+| # | Datum | Tid | Fokus (preliminärt) |
+|---|---|---|---|
+
+| 1 | _ÅÅÅÅ-MM-DD_ | _hh:mm–hh:mm_ | 
+
+Uppstart: repo, Flask, Trello, backlogg |
+| 2 | | | Beräkningsfunktion + tester |
+| 3 | | | Valuta-API + validering |
+| 4 | | | Mynt-sidan (formulär + resultat) |
+| 5 | | | Cache + felhantering |
+| 6 | | | Integrationstester, buggfixar |
+| 7 | | | Demo, review och retrospektiv |
+
+---
+
+## Parametrar (API-anrop / formulär)
+
+| Parameter | Typ | Beskrivning |
+|---|---|---|
+| `antal` | `int` | Antal mynt |
+| `valuta` | `str` | Valutakod, t.ex. `SEK`, `EUR`, `USD` |
+| `vikt` | `float` | Vikt i gram |
+| `ålder` | `int` | Myntets ålder / årtal (se öppen fråga 1) |
+
+## Beräkning
+
+```
+valutaconvert = valuta × penning                # växelkurs × grundvärde
+total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
+```
+
+---
+
+## Backlogg (prioriterad)
+
+| Prio | ID | Story | MoSCoW | Storlek |
+|---|---|---|---|---|
+| 1 | MS-01 | Sätta upp Flask-projekt och Git-repo | Must | S |
+| 2 | MS-02 | Sätta upp Trello-board (To do / In progress / Done) | Must | S |
+| 3 | MS-03 | Implementera beräkningsfunktionen `total_värde` | Must | S |
+| 4 | MS-04 | Enhetstester för beräkningen (pytest) | Must | S |
+| 5 | MS-05 | Hämta växelkurs från valuta-API | Must | M |
+| 6 | MS-06 | Validera inparametrar | Must | M |
+| 7 | MS-07 | Mynt-sidan: formulär och resultatvisning | Must | M |
+| 8 | MS-08 | Cache för växelkurser | Should | M |
+| 9 | MS-09 | Felhantering när API:t inte svarar | Should | S |
+| 10 | MS-10 | JSON-endpoint `/api/mynt` | Should | M |
+| 11 | MS-11 | Integrationstester med mockat API | Should | M |
+| 12 | MS-12 | Använda aktuellt år i stället för hårdkodat 2026 | Could | S |
+| 13 | MS-13 | Driftsätta sidan på en server | Could | M |
+
+---
+
+## Stories i detalj
+
+### MS-01 – Flask-projekt och repo
+*Som utvecklare vill jag ha ett gemensamt Flask-projekt så att alla kan arbeta i samma kodbas.*
+- [ ] Repo skapat, alla i teamet har åtkomst
+- [ ] `requirements.txt` med Flask (och pytest)
+- [ ] Startsidan går att köra lokalt med `flask run`
+- [ ] README med instruktioner för att starta projektet
+
+### MS-02 – Trello-board
+*Som team vill vi ha en tavla så att vi ser vem som gör vad.*
+- [ ] Kolumner: Backlog, To do, In progress, Done
+- [ ] Alla stories i denna backlogg finns som kort
+
+### MS-03 – Beräkningsfunktion
+*Som användare vill jag få ett totalvärde så att jag vet vad mina mynt är värda.*
+- [ ] Funktion `berakna_total_varde(antal, kurs, vikt, alder)` i egen modul
+- [ ] Följer formeln ovan
+- [ ] Ingen Flask-kod i funktionen (lätt att testa)
+
+### MS-04 – Enhetstester
+*Som utvecklare vill jag ha tester så att jag vet att beräkningen stämmer.*
+- [ ] Minst 3 testfall med kända svar
+- [ ] Test för gränsfall (antal = 0, vikt = 0)
+- [ ] Alla tester passerar med `pytest`
+
+### MS-05 – Valuta-API
+*Som användare vill jag att värdet räknas i min valuta så att resultatet blir relevant.*
+- [ ] Ett gratis valuta-API valt och dokumenterat i README
+- [ ] API-nyckel sparas i miljövariabel, inte i koden
+- [ ] Funktion som returnerar växelkurs för en given valutakod
+
+### MS-06 – Validering
+*Som användare vill jag få tydliga felmeddelanden så att jag förstår vad jag skrivit fel.*
+- [ ] `antal` är heltal ≥ 0
+- [ ] `vikt` är decimaltal > 0
+- [ ] `ålder` är heltal inom rimligt intervall
+- [ ] `valuta` är en giltig valutakod
+- [ ] Felmeddelande visas på sidan, appen kraschar inte
+
+### MS-07 – Mynt-sidan
+*Som användare vill jag fylla i ett formulär så att jag kan räkna ut värdet utan att skriva kod.*
+- [ ] Formulär med fälten antal, valuta (dropdown), vikt, ålder
+- [ ] Resultatet visas på samma sida efter att formuläret skickats
+- [ ] Sidan går att använda på mobil
+
+### MS-08 – Cache
+*Som användare vill jag att sidan svarar snabbt så att jag inte behöver vänta på API:t varje gång.*
+- [ ] Växelkurser sparas i cache (t.ex. Flask-Caching eller en enkel dict med tidsstämpel)
+- [ ] Cachen gäller en bestämd tid (t.ex. 1 timme)
+- [ ] Upprepade anrop med samma valuta anropar inte API:t igen
+
+### MS-09 – Felhantering för API
+*Som användare vill jag få ett vänligt meddelande om valutatjänsten inte fungerar.*
+- [ ] Timeout på API-anropet
+- [ ] Senast cachade kurs används om den finns
+- [ ] Annars visas ett tydligt felmeddelande
+
+### MS-10 – JSON-endpoint
+*Som utvecklare vill jag kunna anropa beräkningen via API så att andra program kan använda den.*
+- [ ] `GET /api/mynt?antal=..&valuta=..&vikt=..&alder=..`
+- [ ] Returnerar JSON med `total_varde` och använd `kurs`
+- [ ] Felaktiga parametrar ger statuskod 400 med felmeddelande
+
+### MS-11 – Integrationstester
+- [ ] Valuta-API:t mockas i testerna
+- [ ] Test av formulärflödet och JSON-endpointen
+
+### MS-12 – Dynamiskt år
+- [ ] `2026` ersätts med `datetime.date.today().year`
+
+### MS-13 – Driftsättning
+- [ ] Sidan nås via en publik URL
+
+---
+
+## Definition of Done
+- Koden är pushad till main-grenen
+- Tester skrivna och gröna
+- Någon annan i teamet har granskat koden
+- Kortet är flyttat till **Done** i Trello
+
+---
+
+## Öppna frågor (till PO)
+1. **`ålder`** – är det myntets ålder i år eller tillverkningsår? Formeln `2026 − ålder` fungerar bara om det är **årtal**.
+2. **`penning`** – vad är grundvärdet som multipliceras med växelkursen? Pris per gram (t.ex. metallpris)?
+3. **Enheter** – formeln blandar värde (valuta) med ålderstillägg `× 10`. Ska tillägget också räknas om till vald valuta?
+4. **Cache** – ska den bara gälla växelkurser från API:t (antagande i MS-08)?
+5. **Testramverk** – pytest eller unittest? (Antagande: pytest)
+6. **Datum och tider** för de 7 tillfällena behöver fyllas i.
+
