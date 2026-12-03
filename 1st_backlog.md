@@ -28,6 +28,7 @@ Webscraping  = "https://www.libertysilver.se/"
 |Vad gjorde jag?|Svar:|
 |Vad gör jag nu?|Svar:|
 |Finns det hinder?|Svar:|
+
 ```
 
 ## Tillfällen (7 st)
@@ -42,10 +43,11 @@ Uppstart: repo, Flask, Trello, backlogg |
 | 5 | 2026-12-11 |kl 10 | Cache + felhantering |
 | 6 | 2026-12-14|kl 10 | Integrationstester, buggfixar |
 | 7 | 2026-12-15|kl 10 | Demo, review och retrospektiv |
+
 ```
 ---
 
-## Parametrar (API-anrop / formulär)
+## Parametrar (webscraping-anrop / formulär)
 
 | Parameter | Typ | Beskrivning |
 |---|---|---|
@@ -79,7 +81,7 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 | 8 | MS-08 | Cache för växelkurser | Should | M |
 | 9 | MS-09 | Felhantering när hemsidan inte svarar | Should | S |
 | 10 | MS-10 | JSON-endpoint `/api/mynt` | Should | M |
-| 11 | MS-11 | Integrationstester med mockat API | Should | M |
+| 11 | MS-11 | Integrationstester med mockat webscraping | Should | M |
 | 12 | MS-12 | Använda aktuellt år i stället för hårdkodat 2026 | Could | S |
 | 13 | MS-13 | Driftsätta sidan på en server | Could | M |
 
@@ -176,9 +178,9 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 ---
 
 ## Öppna frågor (till PO)
-1. **`ålder`** – är det myntets ålder i år eller tillverkningsår? Formeln `2026 − ålder` fungerar bara om det är **årtal**. Svar: 
+1. **`ålder`** – är det myntets ålder i år eller tillverkningsår? Formeln `2026 − ålder` fungerar bara om det är **årtal**. Svar: Tillverkining året
 2. **`penning`** – vad är grundvärdet som multipliceras med växelkursen? Pris per gram (t.ex. metallpris)? Svar:
-3. **Enheter** – formeln blandar värde (valuta) med ålderstillägg `× 10`. Ska tillägget också räknas om till vald valuta? Svar: 
+3. **Enheter** – formeln blandar värde (valuta) med ålderstillägg `× 10`. Ska tillägget också räknas om till vald valuta? Svar: Ja efter man har haft med valutaväxeln(alltså silver per gram(som ändrats i pris))
 4. **Cache** – ska den bara gälla växelkurser från webscraping (antagande i MS-08)? Svar: Ja
 5. **Testramverk** – pytest eller unittest? (Antagande: pytest) 
 Svar: beror på aktuella Python versioner som gruppen har. 
