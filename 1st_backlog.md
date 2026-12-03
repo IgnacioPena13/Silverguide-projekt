@@ -37,7 +37,7 @@ Uppstart: repo, Flask, Trello, backlogg |
 |---|---|---|---|
 | 1 | 2026-12-03 | kl 10 | Plannering , Trello, backlog |
 | 2 | 2026-12-07|kl 10 | Beräkningsfunktion + tester |
-| 3 | 2026-12-08 | kl 10| Valuta-API + validering |
+| 3 | 2026-12-08 | kl 10| Valuta-webscraping + validering |
 | 4 | 2026-12-10|kl 10 | Mynt-sidan (formulär + resultat) |
 | 5 | 2026-12-11 |kl 10 | Cache + felhantering |
 | 6 | 2026-12-14|kl 10 | Integrationstester, buggfixar |
@@ -73,11 +73,11 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 | 2 | MS-02 | Sätta upp Trello-board (To do / In progress / Done) | Must | S |
 | 3 | MS-03 | Implementera beräkningsfunktionen `total_värde` | Must | S |
 | 4 | MS-04 | Enhetstester för beräkningen (pytest) | Must | S |
-| 5 | MS-05 | Hämta växelkurs från valuta-API | Must | M |
+| 5 | MS-05 | Hämta växelkurs från valuta-webscaping | Must | M |
 | 6 | MS-06 | Validera inparametrar | Must | M |
 | 7 | MS-07 | Mynt-sidan: formulär och resultatvisning | Must | M |
 | 8 | MS-08 | Cache för växelkurser | Should | M |
-| 9 | MS-09 | Felhantering när API:t inte svarar | Should | S |
+| 9 | MS-09 | Felhantering när hemsidan inte svarar | Should | S |
 | 10 | MS-10 | JSON-endpoint `/api/mynt` | Should | M |
 | 11 | MS-11 | Integrationstester med mockat API | Should | M |
 | 12 | MS-12 | Använda aktuellt år i stället för hårdkodat 2026 | Could | S |
