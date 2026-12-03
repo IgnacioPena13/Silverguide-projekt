@@ -3,7 +3,9 @@
 ## Datum : 2026-12-03
 ### Medlem:Barris, Noah, Viktor, Ignacio, Khilkhil Frånvarande: Dante
 
-**Produktmål:** En webbsida (Flask) där användaren anger uppgifter om mynt och får ett beräknat totalvärde i vald valuta, baserat på aktuell växelkurs från ett API.
+**Produktmål:** En webbsida (Flask) där användaren kan handla mynt och får ett beräknat totalvärde i vald valuta, baserat på aktuell växelkurs från ett API.
+
+API = "länken"
 
 ---
 
@@ -11,22 +13,24 @@
 
 | Roll / möte | Ansvar / regel |
 |---|---|
+
 | **Product Owner (PO)** | Uppdaterar och prioriterar backloggen inför nästa tillfälle |
 - Khilkhil
+
 | **Scrum Master (SM)** | 15 min avstämning med PO inför varje tillfälle |
 - Ignacio
+
 | **Utvecklare** | Arbetar med sprintens stories |
 - Victor, Noah, Barris 
+
 | **Daily Scrum** | Max 15 min, utvecklarna: *Vad gjorde jag? Vad gör jag nu? Finns hinder?* |
 
 ## Tillfällen (7 st)
 
 | # | Datum | Tid | Fokus (preliminärt) |
-|---|---|---|---|
-
-| 1 | _ÅÅÅÅ-MM-DD_ | _hh:mm–hh:mm_ | 
-
 Uppstart: repo, Flask, Trello, backlogg |
+|---|---|---|---|
+| 1 | _ÅÅÅÅ-MM-DD_ | _hh:mm–hh:mm_ | 
 | 2 | | | Beräkningsfunktion + tester |
 | 3 | | | Valuta-API + validering |
 | 4 | | | Mynt-sidan (formulär + resultat) |
@@ -41,15 +45,17 @@ Uppstart: repo, Flask, Trello, backlogg |
 | Parameter | Typ | Beskrivning |
 |---|---|---|
 | `antal` | `int` | Antal mynt |
-| `valuta` | `str` | Valutakod, t.ex. `SEK`, `EUR`, `USD` |
-| `vikt` | `float` | Vikt i gram |
-| `ålder` | `int` | Myntets ålder / årtal (se öppen fråga 1) |
+| `valuta` | `str` | Valutakod, t.ex. `skilling`, `penning`, `öre`, `dilar`, `mark` |
+| `vikt` | `float` | Vikt i gram(silver) |
+| `ålder` | `int` | Myntets ålder / årtal(2026) |
+| `silver_pris` | `float` | Priset för silver / (tidpunkt: nu, alltså den senaste prisändringen) |
 
 ## Beräkning
 
 ```
-valutaconvert = valuta × penning                # växelkurs × grundvärde
+valutaconvert = valuta(växelkurs) × penning
 total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
+
 ```
 
 ---
@@ -124,7 +130,7 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 *Som användare vill jag att sidan svarar snabbt så att jag inte behöver vänta på API:t varje gång.*
 - [ ] Växelkurser sparas i cache (t.ex. Flask-Caching eller en enkel dict med tidsstämpel)
 - [ ] Cachen gäller en bestämd tid (t.ex. 1 timme)
-- [ ] Upprepade anrop med samma valuta anropar inte API:t igen
+- [ ] Upprepade anrop med samma valuta anropar inte API:t igen?
 
 ### MS-09 – Felhantering för API
 *Som användare vill jag få ett vänligt meddelande om valutatjänsten inte fungerar.*
@@ -146,7 +152,7 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 - [ ] `2026` ersätts med `datetime.date.today().year`
 
 ### MS-13 – Driftsättning
-- [ ] Sidan nås via en publik URL
+- [ ] Sidan nås via en publik URL? Osäker om detta behövs
 
 ---
 
@@ -159,10 +165,11 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 ---
 
 ## Öppna frågor (till PO)
-1. **`ålder`** – är det myntets ålder i år eller tillverkningsår? Formeln `2026 − ålder` fungerar bara om det är **årtal**.
-2. **`penning`** – vad är grundvärdet som multipliceras med växelkursen? Pris per gram (t.ex. metallpris)?
-3. **Enheter** – formeln blandar värde (valuta) med ålderstillägg `× 10`. Ska tillägget också räknas om till vald valuta?
-4. **Cache** – ska den bara gälla växelkurser från API:t (antagande i MS-08)?
-5. **Testramverk** – pytest eller unittest? (Antagande: pytest)
-6. **Datum och tider** för de 7 tillfällena behöver fyllas i.
+1. **`ålder`** – är det myntets ålder i år eller tillverkningsår? Formeln `2026 − ålder` fungerar bara om det är **årtal**. Svar: 
+2. **`penning`** – vad är grundvärdet som multipliceras med växelkursen? Pris per gram (t.ex. metallpris)? Svar:
+3. **Enheter** – formeln blandar värde (valuta) med ålderstillägg `× 10`. Ska tillägget också räknas om till vald valuta? Svar: 
+4. **Cache** – ska den bara gälla växelkurser från API:t (antagande i MS-08)? Svar: Ja
+5. **Testramverk** – pytest eller unittest? (Antagande: pytest) 
+Svar: beror på aktuella Python versioner som gruppen har. 
+6. **Datum och tider** för de 7 tillfällena behöver fyllas i. Svar: Ja, Avklarat. 
 
