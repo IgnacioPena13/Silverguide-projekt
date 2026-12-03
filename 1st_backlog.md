@@ -1,7 +1,7 @@
 # Produktbacklogg – Mynt-sidan
 
 ## Datum : 2026-12-03
-### Medlem:Barris, Noah, Viktor, Ignacio, Khilkhil Frånvarande: Dante
+### Medlem:Barris, Noa, Viktor, Ignacio, Khilkhil Frånvarande: Dante Sjuk: Morgan
 
 **Produktmål:** En webbsida (Flask) där användaren kan handla mynt och får ett beräknat totalvärde i vald valuta, baserat på aktuell växelkurs från ett API.
 
