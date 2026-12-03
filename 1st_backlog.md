@@ -3,9 +3,9 @@
 ## Datum : 2026-12-03
 ### Medlem:Barris, Noa, Viktor, Ignacio, Khilkhil Frånvarande: Dante Sjuk: Morgan
 
-**Produktmål:** En webbsida (Flask) där användaren kan handla mynt och får ett beräknat totalvärde i vald valuta, baserat på aktuell växelkurs från ett API.
+**Produktmål:** En webbsida (Flask) där användaren kan handla mynt och får ett beräknat totalvärde i vald valuta, baserat på aktuell växelkurs(för silver) genom att webscraping(hitta information direkt från ur websidan HTML).
 
-API eller webscraping  = "https://www.libertysilver.se/"
+Webscraping  = "https://www.libertysilver.se/"
 
 ---
 
@@ -24,12 +24,14 @@ API eller webscraping  = "https://www.libertysilver.se/"
 - Victor, Noah, Barris 
 
 | **Daily Scrum** | Max 15 min, utvecklarna: *Vad gjorde jag? Vad gör jag nu? Finns hinder?* |
+```
 |Vad gjorde jag?|Svar:|
 |Vad gör jag nu?|Svar:|
 |Finns det hinder?|Svar:|
+```
 
 ## Tillfällen (7 st)
-
+```
 | # | Datum | Tid | Fokus (preliminärt) |
 Uppstart: repo, Flask, Trello, backlogg |
 |---|---|---|---|
@@ -40,7 +42,7 @@ Uppstart: repo, Flask, Trello, backlogg |
 | 5 | 2026-12-11 |kl 10 | Cache + felhantering |
 | 6 | 2026-12-14|kl 10 | Integrationstester, buggfixar |
 | 7 | 2026-12-15|kl 10 | Demo, review och retrospektiv |
-
+```
 ---
 
 ## Parametrar (API-anrop / formulär)
@@ -109,11 +111,14 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 - [ ] Test för gränsfall (antal = 0, vikt = 0)
 - [ ] Alla tester passerar med `pytest`
 
-### MS-05 – Valuta-API
-*Som användare vill jag att värdet räknas i min valuta så att resultatet blir relevant.*
-- [ ] Ett gratis valuta-API valt och dokumenterat i README
-- [ ] API-nyckel sparas i miljövariabel, inte i koden
-- [ ] Funktion som returnerar växelkurs för en given valutakod
+### MS-05 – Web scraping av källsidan
+*Som användare vill jag att värdet bygger på aktuella siffror så att resultatet blir relevant.*
+- [ ] Källsidans URL dokumenterad i README
+- [ ] Kontrollerat att scraping är tillåten (sidans villkor och `robots.txt`)
+- [ ] Sidan hämtas med `requests` och läses med `BeautifulSoup`
+- [ ] Rätt HTML-element identifierat (t.ex. via "Inspektera" i webbläsaren) och dokumenterat
+- [ ] Funktion som returnerar värdet som `float` för en given valuta
+- [ ] Skrapningskoden ligger i en egen modul, skild från beräkningen
 
 ### MS-06 – Validering
 *Som användare vill jag få tydliga felmeddelanden så att jag förstår vad jag skrivit fel.*
@@ -133,12 +138,14 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 *Som användare vill jag att sidan svarar snabbt så att jag inte behöver vänta på API:t varje gång.*
 - [ ] Växelkurser sparas i cache (t.ex. Flask-Caching eller en enkel dict med tidsstämpel)
 - [ ] Cachen gäller en bestämd tid (t.ex. 1 timme)
-- [ ] Upprepade anrop med samma valuta anropar inte API:t igen?
+- [ ] Upprepade anrop med samma valuta, webscraping? 
 
-### MS-09 – Felhantering för API
-*Som användare vill jag få ett vänligt meddelande om valutatjänsten inte fungerar.*
-- [ ] Timeout på API-anropet
-- [ ] Senast cachade kurs används om den finns
+### MS-09 – Felhantering vid scraping
+*Som användare vill jag få ett vänligt meddelande om värdena inte går att hämta.*
+- [ ] Timeout på hämtningen
+- [ ] Hanterar att elementet saknas (källsidan har ändrat sin HTML)
+- [ ] Hanterar att texten inte går att göra om till tal (t.ex. "12,50 kr" → 12.5)
+- [ ] Senast cachade värde används om det finns
 - [ ] Annars visas ett tydligt felmeddelande
 
 ### MS-10 – JSON-endpoint
@@ -148,7 +155,8 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 - [ ] Felaktiga parametrar ger statuskod 400 med felmeddelande
 
 ### MS-11 – Integrationstester
-- [ ] Valuta-API:t mockas i testerna
+- [ ] En kopia av källsidans HTML sparas i `tests/` och används i testerna (ingen nätverkstrafik)
+- [ ] Test att skrapningen hittar rätt värde i den sparade filen
 - [ ] Test av formulärflödet och JSON-endpointen
 
 ### MS-12 – Dynamiskt år
