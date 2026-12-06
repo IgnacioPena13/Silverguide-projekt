@@ -67,7 +67,7 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 
 ---
 
-## Backlogg (prioriterad)
+## Backlogg (prioriterad) Tickets
 
 | Prio | ID | Story | MoSCoW | Storlek |
 |---|---|---|---|---|
@@ -87,7 +87,7 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 
 ---
 
-## Stories i detalj
+## Tickets
 
 ### MS-01 – Flask-projekt och repo(x)
 *Som utvecklare vill jag ha ett gemensamt Flask-projekt så att alla kan arbeta i samma kodbas.*
