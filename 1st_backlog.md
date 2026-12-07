@@ -52,6 +52,7 @@ Uppstart: repo, Flask, Trello, backlogg |
 | Parameter | Typ | Beskrivning |
 |---|---|---|
 | `antal` | `int` | Antal mynt |
+| `namn` | `str` | Namn på myntet |
 | `valuta` | `str` | Valutakod, t.ex. `skilling`, `penning`, `öre`, `dilar`, `mark` |
 | `vikt` | `float` | Vikt i gram(silver) |
 | `ålder` | `int` | Myntets ålder / årtal(2026) |
