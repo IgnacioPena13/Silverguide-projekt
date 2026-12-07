@@ -1,4 +1,4 @@
-PENNINGAR_PER_VALÖR = {
+dPENNINGAR_PER_VALÖR = {
     "daler": 768,
     "mark": 192,
     "ferding": 48,
