@@ -39,3 +39,46 @@ def test_negativ_ska_ge_fel():
 def test_fran_penningar_negativt_ska_ge_fel():
     with pytest.raises(ValueError):
         fran_penningar(-1)
+
+def test_decimal_ska_ge_fel():
+    with pytest.raises(ValueError):
+        till_penningar(daler=2.5)
+
+def test_text_ska_ge_fel():
+    with pytest.raises(ValueError):
+        till_penningar(mark="abc")
+
+def test_bool_ska_ge_fel():
+    with pytest.raises(ValueError):
+        till_penningar(öre=True)
+
+def test_tom_strang():
+    assert till_penningar(daler="") == 0
+
+def test_none():
+    assert till_penningar(daler=None) == 0
+
+def test_heltal_som_strang():
+    assert till_penningar(daler="2") == 1536
+
+def test_fran_penningar_decimal():
+    with pytest.raises(ValueError):
+        fran_penningar(2.5)
+
+def test_fran_penningar_text():
+    with pytest.raises(ValueError):
+        fran_penningar("768")
+
+def test_fran_penningar_bool():
+    with pytest.raises(ValueError):
+        fran_penningar(True)
+
+def test_okänd_valör():
+    with pytest.raises(ValueError, match="Okänd valör"):
+        till_penningar(krona=5)
+
+
+def test_flera_okända_valörer():
+    with pytest.raises(ValueError, match="Okänd valör"):
+        till_penningar(krona=5, euro=2)
+
