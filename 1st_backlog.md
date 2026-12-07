@@ -187,7 +187,7 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 Svar: beror på aktuella Python versioner som gruppen har. 
 6. **Datum och tider** för de 7 tillfällena behöver fyllas i. Svar: Ja, Avklarat. 
 
-## Sammanfattning - ProductionLog
+## Sammanfattning - ProductionLog- Sprint 1 
 1. **`tickets`**- som blev klara MS- 01-04 
 2. **`backlog`**- producerat en allmän backlog för att sen ta tickets ifrån , framtida Scrum Mastern
 3. **`Mål`**- Vi ville ha en bas för projectet. Samt skapa projektet med Trello och GitHub -KLAR
