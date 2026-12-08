@@ -1,7 +1,10 @@
 {% extends "index.html" %}
-{%block silverpris%}
-<!-- texten är en placeholder, när priset har omvandlats den ska vara här -->
-<div class="bg-primary">Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias, voluptates reprehenderit
-    nihil unde culpa repellat eius! Iusto alias, cum unde deleniti provident minus quae neque molestiae possimus
-    dignissimos. Obcaecati, molestiae.</div>
-{%endblock%}
+
+{% block silverpris %}
+<div class="card text-center shadow-sm mt-3">
+    <div class="card-body">
+        <h2 class="card-subtitle text-body-secondary fs-6">Beräknat värde</h2>
+        <p class="card-text display-6 mb-0">{{ "%.2f"|format(result) }} kr</p>
+    </div>
+</div>
+{% endblock %}
