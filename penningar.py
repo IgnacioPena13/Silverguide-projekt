@@ -25,16 +25,22 @@ def _tolka_heltal(valör_namn, råvärde):
         try:
             antal = int(städad)
         except ValueError as exc:
-            raise ValueError(f"Ogiltigt värde för {valör_namn}: '{råvärde}' är inte ett giltigt heltal.") from exc
+            raise ValueError(
+                f"Ogiltigt värde för {valör_namn}: '{råvärde}' är inte ett giltigt heltal."
+            ) from exc
     else:
         raise TypeError(f"Ogiltigt värde för {valör_namn}: förväntade ett heltal, fick {type(råvärde).__name__}.")
 
     if antal < 0:
-        raise ValueError(f"Antal för {valör_namn} kan inte vara negativt (fick {antal}).")
+        raise ValueError(
+            f"Antal för {valör_namn} kan inte vara negativt (fick {antal})."
+        )
     return antal
 
 
-def till_penningar(daler=0, mark=0, ferding=0, öre=0, örtug=0, fyrk=0, penning=0, **okända_valörer):
+def till_penningar(
+    daler=0, mark=0, ferding=0, öre=0, örtug=0, fyrk=0, penning=0, **okända_valörer
+):
     if okända_valörer:
         namn = ", ".join(okända_valörer)
         raise ValueError(f"Okänd valör: {namn}.")

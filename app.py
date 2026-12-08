@@ -1,7 +1,9 @@
-from flask import Flask, jsonify, render_template, request, url_for
-from validering import validera_alder, validera_vikt, validera_valor
+from flask import Flask, jsonify, render_template, request
+
+from berakningslogik import berakna_myntvarde
 
 app = Flask(__name__)
+
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -9,11 +11,26 @@ def index():
 
     if request.method == "POST":
         try:
-            valor = validera_valor(request.form.get("valor"))
-            vikt = validera_vikt(request.form.get("vikt"))
-            artal = validera_alder(request.form.get("artal"))
+            resultat = berakna_myntvarde(
+                valor=request.form.get("valor"),
+                artal=request.form.get("artal"),
+                vikt=request.form.get("vikt"),
+            )
         except ValueError as exc:
-            fel = str(exc)
+            # Vid fel: tillbaka till formuläret med felmeddelande
+            return render_template("index.html", fel=str(exc))
+        except Exception:
+            return render_template(
+                "index.html",
+                fel="Kunde inte hämta silverpriset just nu. Försök igen senare.",
+            )
 
-    return render_template("index.html", fel=fel)
+        # Vid lyckad beräkning: visa det på formulärsidan
+        return render_template("index.html", resultat=resultat)
 
+    return render_template("index.html")
+
+
+@app.route("/api/hej/<namn>")
+def hej(namn):
+    return jsonify({"hälsning": f"Hej {namn}"})
