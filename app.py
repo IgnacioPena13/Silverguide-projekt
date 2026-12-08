@@ -7,6 +7,8 @@ app = Flask(__name__)
 
 @app.route("/", methods=["GET", "POST"])
 def index():
+    fel = None
+
     if request.method == "POST":
         try:
             resultat = berakna_myntvarde(
