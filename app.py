@@ -1,6 +1,6 @@
 import requests
 from flask import Flask, jsonify, render_template, request, url_for
-from berakningslogik import berakna_myntvarde
+
 from berakning import berakna_total_varde
 from webscraping import get_silver_price_per_gram
 
@@ -24,9 +24,9 @@ def index():
             result = response.json()["total"]
             return render_template("omrakning_mynt.html", result=result)
         except ValueError as exc:
-        # Vid fel: tillbaka till formuläret med felmeddelande
+            # Vid fel: tillbaka till formuläret med felmeddelande
             return render_template("index.html", fel=str(exc))
-        except Exception:
+        except request.RequestException:
             return render_template(
                 "index.html",
                 fel="Kunde inte hämta silverpriset just nu. Försök igen senare.",

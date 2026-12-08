@@ -45,7 +45,6 @@ def validera_antal(varde):
     return antal
 
 
-
 def validera_alder(varde):
     try:
         alder = int(varde)
