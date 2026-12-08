@@ -13,7 +13,6 @@ def _tolka_heltal(valör_namn, råvärde):
     if råvärde is None:
         return 0
     if isinstance(råvärde, bool):
-<<<<<<< HEAD
         raise TypeError(
             f"Ogiltigt värde för {valör_namn}: booleskt värde ({råvärde}) stöds inte."
         )
@@ -21,11 +20,6 @@ def _tolka_heltal(valör_namn, råvärde):
         raise TypeError(
             f"Ogiltigt värde för {valör_namn}: ange ett heltal, inte ett flyttal ({råvärde})."
         )
-=======
-        raise TypeError(f"Ogiltigt värde för {valör_namn}: booleskt värde ({råvärde}) stöds inte.")
-    if isinstance(råvärde, float):
-        raise TypeError(f"Ogiltigt värde för {valör_namn}: ange ett heltal, inte ett flyttal ({råvärde}).")
->>>>>>> origin/main
     if isinstance(råvärde, int):
         antal = råvärde
     elif isinstance(råvärde, str):
@@ -39,13 +33,9 @@ def _tolka_heltal(valör_namn, råvärde):
                 f"Ogiltigt värde för {valör_namn}: '{råvärde}' är inte ett giltigt heltal."
             ) from exc
     else:
-<<<<<<< HEAD
         raise TypeError(
             f"Ogiltigt värde för {valör_namn}: förväntade ett heltal, fick {type(råvärde).__name__}."
         )
-=======
-        raise TypeError(f"Ogiltigt värde för {valör_namn}: förväntade ett heltal, fick {type(råvärde).__name__}.")
->>>>>>> origin/main
 
     if antal < 0:
         raise ValueError(
