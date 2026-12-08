@@ -34,7 +34,11 @@ def _tolka_heltal(valör_namn, råvärde):
     return antal
 
 
-def till_penningar(daler=0, mark=0, ferding=0, öre=0, örtug=0, fyrk=0, penning=0):
+def till_penningar(daler=0, mark=0, ferding=0, öre=0, örtug=0, fyrk=0, penning=0, **okända_valörer):
+    if okända_valörer:
+        namn = ", ".join(okända_valörer)
+        raise ValueError(f"Okänd valör: {namn}.")
+
     valörer = {
         "daler": daler,
         "mark": mark,

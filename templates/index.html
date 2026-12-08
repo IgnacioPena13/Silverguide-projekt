@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form action="{{ url_for('index') }}" method="POST">
+    <div class="ange_mynt" style="text-align: center">
+        <label for="valor">Välj valör:</label>
+        <select name="valor" id="valor" class="form-control w-auto">
+            {% for v in ["Daler", "Mark", "Ferding", "Öre", "Örtug", "Fyrk", "Penning"] %}
+            <option value="{{ v }}" {% if request.form.get("valor", "Daler") == v %}selected{% endif %}>{{ v }}</option>
+            {% endfor %}
+        </select>
+        <label for="antal">Antal mynt:</label>
+        <input type="number" id="antal" name="antal" class="form-control w-auto" placeholder="1" min="0" value="{{ request.form.get('antal', '1') }}">
+        <label for="artal">Välj årtal:</label>
+        <input type="number" id="artal" name="artal" class="form-control w-auto" placeholder="1654" value="{{ request.form.get('artal', '') }}">
+        <label for="vikt">Mata in myntets vikt i gram(g):</label>
+        <input type="number" id="vikt" name="vikt" class="form-control w-auto" placeholder="23.84" step="0.01" value="{{ request.form.get('vikt', '') }}">
+        <p><input type="submit" value="Hitta värden" class="btn btn-primary mt-2"></p>
+    </div>
+</form>
+
+{% if fel is defined and fel %}
+<div class="alert alert-danger text-center mx-auto mt-3" style="max-width: 420px;" role="alert">
+    {{ fel }}
+</div>
+{% endif %}
+
+{% if resultat is defined and resultat is not none %}
+<div class="card text-center mx-auto mt-3" style="max-width: 420px;">
+    <div class="card-body">
+        <h2 class="h4">Resultat</h2>
+        {% if resultat is mapping %}
+            {% if resultat.valor %}<p class="mb-1">Valör: {{ resultat.valor }}</p>{% endif %}
+            {% if resultat.antal is defined %}<p class="mb-1">Antal: {{ resultat.antal }}</p>{% endif %}
+            {% if resultat.vikt is defined %}<p class="mb-1">Vikt: {{ resultat.vikt }} g</p>{% endif %}
+            {% if resultat.artal is defined %}<p class="mb-1">Årtal: {{ resultat.artal }}</p>{% endif %}
+            {% if resultat.silverpris is defined %}<p class="mb-1">Silverpris idag: {{ resultat.silverpris }} kr/g</p>{% endif %}
+            <p class="mt-2 mb-0"><strong>Totalt värde: {{ resultat.total_varde }} kr</strong></p>
+        {% else %}
+            <p class="mb-0"><strong>Totalt värde: {{ resultat }} kr</strong></p>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

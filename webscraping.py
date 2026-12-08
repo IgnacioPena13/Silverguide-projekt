@@ -1,5 +1,4 @@
 import re
-
 import requests
 from bs4 import BeautifulSoup
 
@@ -77,4 +76,3 @@ if __name__ == "__main__":
         print(p)
     for coin in get_coins():
         print(coin)
-        
