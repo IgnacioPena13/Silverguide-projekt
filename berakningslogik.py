@@ -6,7 +6,7 @@ Hålls utanför app.py så att logiken kan testas separat.
 
 from berakning import berakna_total_varde
 from penningar import till_penningar
-from validering2 import *
+from validering import *
 from webscraping import get_silver_price_per_gram
 
 
