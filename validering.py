@@ -1,3 +1,40 @@
+from datetime import date
+
+from penningar import PENNINGAR_PER_VALÖR
+
+# Rimligt intervall för svenska mynts präglingsår
+Min_alder = 0
+Max_alder = 550
+
+MINSTA_ARTAL = 1000
+STORSTA_ARTAL = 2026
+STANDARD_BAS_AR = date.today().year
+
+
+def validera_valor(valor):
+    """Accepterar 'Daler', 'daler', 'Öre', 'öre' osv."""
+    nyckel = str(valor or "").strip().lower()
+    if nyckel not in PENNINGAR_PER_VALÖR:
+        giltiga = ", ".join(n.capitalize() for n in PENNINGAR_PER_VALÖR)
+        raise ValueError(f"Ogiltig valör: '{valor}'. Giltiga valörer: {giltiga}.")
+    return nyckel
+
+
+def validera_artal(artal):
+    """Validerar präglingsår (inte ålder).
+
+    OBS: validering.validera_alder validerar ålder 0–550 år och passar därför
+    inte för 'artal' som är ett årtal (t.ex. 1654). Därför valideras årtalet här.
+    """
+    try:
+        ar = int(artal)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Årtal måste vara ett heltal.") from exc
+    if ar < MINSTA_ARTAL or ar > STORSTA_ARTAL:
+        raise ValueError(f"Årtal måste vara mellan {MINSTA_ARTAL} och {STORSTA_ARTAL}.")
+    return ar
+
+
 def validera_antal(varde):
     try:
         antal = int(varde)
@@ -7,9 +44,6 @@ def validera_antal(varde):
         raise ValueError("Antal kan inte vara negativt")
     return antal
 
-
-Min_alder = 0
-Max_alder = 550
 
 
 def validera_alder(varde):

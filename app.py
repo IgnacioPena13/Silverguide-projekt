@@ -1,6 +1,6 @@
 import requests
 from flask import Flask, jsonify, render_template, request, url_for
-
+from berakningslogik import berakna_myntvarde
 from berakning import berakna_total_varde
 from webscraping import get_silver_price_per_gram
 
@@ -11,17 +11,26 @@ app = Flask(__name__)
 def index():
     # När form skickas körs detta if-sats
     if request.method == "POST":
-        valor = request.form.get("valor")
-        antal = 1
-        vikt = request.form.get("vikt")
-        artal = request.form.get("artal")
-        payload = {"valor": valor, "vikt": vikt, "artal": artal, "antal": antal}
-        response = requests.post(
-            url_for("api", _external=True), json=payload, timeout=5
-        )
-        response.raise_for_status()
-        result = response.json()["total"]
-        return render_template("omrakning_mynt.html", result=result)
+        try:
+            valor = request.form.get("valor")
+            antal = 1
+            vikt = request.form.get("vikt")
+            artal = request.form.get("artal")
+            payload = {"valor": valor, "vikt": vikt, "artal": artal, "antal": antal}
+            response = requests.post(
+                url_for("api", _external=True), json=payload, timeout=5
+            )
+            response.raise_for_status()
+            result = response.json()["total"]
+            return render_template("omrakning_mynt.html", result=result)
+        except ValueError as exc:
+        # Vid fel: tillbaka till formuläret med felmeddelande
+            return render_template("index.html", fel=str(exc))
+        except Exception:
+            return render_template(
+                "index.html",
+                fel="Kunde inte hämta silverpriset just nu. Försök igen senare.",
+            )
     return render_template("index.html")
 
 
