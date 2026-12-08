@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="resultat" style="text-align: center;">
+    <h2>Resultat</h2>
+
+    <p>
+        <strong>{{ resultat.valor }}</strong> från <strong>{{ resultat.artal }}</strong>,
+        vikt <strong>{{ resultat.vikt }} g</strong>
+    </p>
+
+    <ul style="list-style: none; padding: 0;">
+        <li>Silverpris: {{ "%.2f"|format(resultat.silverpris_sek_per_gram) }} kr/g</li>
+        <li>Penningvärde: {{ resultat.penning }}</li>
+    </ul>
+
+    <p style="font-size: 28px; margin-top: 20px;">
+        <strong>Totalt värde: {{ "%.2f"|format(resultat.totalt_varde) }} kr</strong>
+    </p>
+
+    <p style="margin-top: 30px;">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Räkna på ett till mynt</a>
+    </p>
+</div>
+{% endblock %}

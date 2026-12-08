@@ -4,11 +4,12 @@ Kombinerar validering, penningomvandling, silverpris och berakning.
 Hålls utanför app.py så att logiken kan testas separat.
 """
 
+from datetime import date
+
 from berakning import berakna_total_varde
 from penningar import PENNINGAR_PER_VALÖR, till_penningar
 from validering import validera_vikt
 from webscraping import get_silver_price_per_gram
-from datetime import date
 
 # Rimligt intervall för svenska mynts präglingsår
 MINSTA_ARTAL = 1000
