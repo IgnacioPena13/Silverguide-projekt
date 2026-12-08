@@ -8,12 +8,12 @@ from berakning import berakna_total_varde
 from penningar import PENNINGAR_PER_VALÖR, till_penningar
 from validering import validera_vikt
 from webscraping import get_silver_price_per_gram
+from datetime import date
 
 # Rimligt intervall för svenska mynts präglingsår
 MINSTA_ARTAL = 1000
 STORSTA_ARTAL = 2026
-STANDARD_BAS_AR = 2026
-
+STANDARD_BAS_AR = date.today().year
 
 def _validera_valor(valor):
     """Accepterar 'Daler', 'daler', 'Öre', 'öre' osv."""
