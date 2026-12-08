@@ -1,4 +1,5 @@
 from datetime import date
+
 from penningar import PENNINGAR_PER_VALÖR
 
 # Rimligt intervall för svenska mynts präglingsår
@@ -33,6 +34,7 @@ def validera_artal(artal):
         raise ValueError(f"Årtal måste vara mellan {MINSTA_ARTAL} och {STORSTA_ARTAL}.")
     return ar
 
+
 def validera_antal(varde):
     try:
         antal = int(varde)
@@ -41,6 +43,7 @@ def validera_antal(varde):
     if antal < 0:
         raise ValueError("Antal kan inte vara negativt")
     return antal
+
 
 def validera_alder(varde):
     try:

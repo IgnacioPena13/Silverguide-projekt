@@ -4,11 +4,11 @@ Kombinerar validering, penningomvandling, silverpris och berakning.
 Hålls utanför app.py så att logiken kan testas separat.
 """
 
-
 from berakning import berakna_total_varde
 from penningar import till_penningar
 from validering import *
 from webscraping import get_silver_price_per_gram
+
 
 def berakna_myntvarde(valor, artal, vikt, antal=1):
     """Beräknar värdet för ett mynt utifrån valör, årtal och vikt.
@@ -46,7 +46,7 @@ def berakna_myntvarde(valor, artal, vikt, antal=1):
     return {
         "valor": valor_nyckel.capitalize(),
         "artal": artal_int,
-        'antal': antal_int,
+        "antal": antal_int,
         "vikt": vikt_float,
         "penning": penning_varde,
         "silverpris_sek_per_gram": kurs,
