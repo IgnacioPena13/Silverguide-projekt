@@ -1,5 +1,7 @@
 import pytest
+
 from penningar import fran_penningar, till_penningar
+
 
 def test_en_daler():
     assert till_penningar(daler=1) == 768
