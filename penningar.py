@@ -13,9 +13,9 @@ def _tolka_heltal(valör_namn, råvärde):
     if råvärde is None:
         return 0
     if isinstance(råvärde, bool):
-        raise ValueError(f"Ogiltigt värde för {valör_namn}: booleskt värde ({råvärde}) stöds inte.")
+        raise TypeError(f"Ogiltigt värde för {valör_namn}: booleskt värde ({råvärde}) stöds inte.")
     if isinstance(råvärde, float):
-        raise ValueError(f"Ogiltigt värde för {valör_namn}: ange ett heltal, inte ett flyttal ({råvärde}).")
+        raise TypeError(f"Ogiltigt värde för {valör_namn}: ange ett heltal, inte ett flyttal ({råvärde}).")
     if isinstance(råvärde, int):
         antal = råvärde
     elif isinstance(råvärde, str):
@@ -27,7 +27,7 @@ def _tolka_heltal(valör_namn, råvärde):
         except ValueError as exc:
             raise ValueError(f"Ogiltigt värde för {valör_namn}: '{råvärde}' är inte ett giltigt heltal.") from exc
     else:
-        raise ValueError(f"Ogiltigt värde för {valör_namn}: förväntade ett heltal, fick {type(råvärde).__name__}.")
+        raise TypeError(f"Ogiltigt värde för {valör_namn}: förväntade ett heltal, fick {type(råvärde).__name__}.")
 
     if antal < 0:
         raise ValueError(f"Antal för {valör_namn} kan inte vara negativt (fick {antal}).")
@@ -57,7 +57,7 @@ def till_penningar(daler=0, mark=0, ferding=0, öre=0, örtug=0, fyrk=0, penning
 
 def fran_penningar(penningar):
     if isinstance(penningar, bool) or not isinstance(penningar, int):
-        raise ValueError("Antal penningar måste vara ett heltal.")
+        raise TypeError("Antal penningar måste vara ett heltal.")
     if penningar < 0:
         raise ValueError(f"Antal penningar kan inte vara negativt (fick {penningar}).")
 
