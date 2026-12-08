@@ -11,6 +11,7 @@ def parse_sek(text):
     cleaned = re.sub(r"[^\d,]", "", text)
     return float(cleaned.replace(",", ".")) if cleaned else None
 
+
 def parse_weight_grams(text):
     m = re.search(r"\(([\d\s,]+)\s*gram\)", text)
     if m:
@@ -20,27 +21,37 @@ def parse_weight_grams(text):
         return parse_sek(m.group(1)) * 1000
     return None
 
+
 def get_spot_prices():
     html = requests.get(BASE + "/", headers=HEADERS, timeout=10).text
     soup = BeautifulSoup(html, "html.parser")
-    table = next((t for t in soup.find_all("table") if "Spotpris" in t.get_text()), None)
+    table = next(
+        (t for t in soup.find_all("table") if "Spotpris" in t.get_text()), None
+    )
     if table is None:
         return []
     prices = []
     for row in table.find_all("tr"):
         cells = [c.get_text(" ", strip=True) for c in row.find_all("td")]
         if len(cells) >= 2:
-            prices.append({
-                "metal": cells[0],
-                "price_sek": parse_sek(cells[1]),
-                "change": cells[3] if len(cells) > 3 else None,
-            })
+            prices.append(
+                {
+                    "metal": cells[0],
+                    "price_sek": parse_sek(cells[1]),
+                    "change": cells[3] if len(cells) > 3 else None,
+                }
+            )
     return prices
 
+
 def get_silver_price_per_gram():
-    silver_prices = [p["price_sek"] for p in get_spot_prices()
-                     if p["metal"].lower() == "silver" and p["price_sek"]]
+    silver_prices = [
+        p["price_sek"]
+        for p in get_spot_prices()
+        if p["metal"].lower() == "silver" and p["price_sek"]
+    ]
     return min(silver_prices) if silver_prices else None
+
 
 def get_coins(category="silvermynt"):
     html = requests.get(f"{BASE}/kopa/{category}", headers=HEADERS, timeout=10).text
@@ -61,15 +72,20 @@ def get_coins(category="silvermynt"):
             if "kr" in td.get_text():
                 price_each = parse_sek(td.get_text())
                 break
-        coins.append({
-            "name": link.get_text(strip=True),
-            "url": BASE + link["href"],
-            "weight_g": parse_weight_grams(text),
-            "price_per_gram": parse_sek(price_per_gram.group(1)) if price_per_gram else None,
-            "price_each": price_each,
-            "buyback": parse_sek(buyback.group(1)) if buyback else None,
-        })
+        coins.append(
+            {
+                "name": link.get_text(strip=True),
+                "url": BASE + link["href"],
+                "weight_g": parse_weight_grams(text),
+                "price_per_gram": parse_sek(price_per_gram.group(1))
+                if price_per_gram
+                else None,
+                "price_each": price_each,
+                "buyback": parse_sek(buyback.group(1)) if buyback else None,
+            }
+        )
     return coins
+
 
 if __name__ == "__main__":
     print("Silverpris per gram:", get_silver_price_per_gram())

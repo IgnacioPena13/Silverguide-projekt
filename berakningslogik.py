@@ -16,14 +16,13 @@ MINSTA_ARTAL = 1000
 STORSTA_ARTAL = 2026
 STANDARD_BAS_AR = date.today().year
 
+
 def _validera_valor(valor):
     """Accepterar 'Daler', 'daler', 'Öre', 'öre' osv."""
     nyckel = str(valor or "").strip().lower()
     if nyckel not in PENNINGAR_PER_VALÖR:
         giltiga = ", ".join(n.capitalize() for n in PENNINGAR_PER_VALÖR)
-        raise ValueError(
-            f"Ogiltig valör: '{valor}'. Giltiga valörer: {giltiga}."
-        )
+        raise ValueError(f"Ogiltig valör: '{valor}'. Giltiga valörer: {giltiga}.")
     return nyckel
 
 
@@ -38,9 +37,7 @@ def _validera_artal(artal):
     except (TypeError, ValueError) as exc:
         raise ValueError("Årtal måste vara ett heltal.") from exc
     if ar < MINSTA_ARTAL or ar > STORSTA_ARTAL:
-        raise ValueError(
-            f"Årtal måste vara mellan {MINSTA_ARTAL} och {STORSTA_ARTAL}."
-        )
+        raise ValueError(f"Årtal måste vara mellan {MINSTA_ARTAL} och {STORSTA_ARTAL}.")
     return ar
 
 
@@ -64,15 +61,13 @@ def berakna_myntvarde(valor, artal, vikt):
 
     kurs = get_silver_price_per_gram()
     if kurs is None:
-        raise ValueError(
-            "Kunde inte hämta silverpriset just nu. Försök igen senare."
-        )
+        raise ValueError("Kunde inte hämta silverpriset just nu. Försök igen senare.")
 
     totalt = berakna_total_varde(
-        antal=1,               # formuläret frågar inte efter antal
+        antal=1,  # formuläret frågar inte efter antal
         kurs=kurs,
         vikt=vikt_float,
-        alder=artal_int,       # berakning.py förväntar sig präglingsår
+        alder=artal_int,  # berakning.py förväntar sig präglingsår
         penning=penning_varde,
         bas_ar=STANDARD_BAS_AR,
     )
