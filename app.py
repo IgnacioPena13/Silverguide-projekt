@@ -7,9 +7,6 @@ app = Flask(__name__)
 
 @app.route("/", methods=["GET", "POST"])
 def index():
-    resultat = None
-    fel = None
-
     if request.method == "POST":
         try:
             resultat = berakna_myntvarde(
@@ -18,9 +15,13 @@ def index():
                 vikt=request.form.get("vikt"),
             )
         except ValueError as exc:
-            fel = str(exc)
+            # Vid fel: tillbaka till formuläret med felmeddelande
+            return render_template("index.html", fel=str(exc))
 
-    return render_template("index.html", resultat=resultat, fel=fel)
+        # Vid lyckad beräkning: visa den egna resultatsidan
+        return render_template("resultat.html", resultat=resultat)
+
+    return render_template("index.html")
 
 
 @app.route("/api/hej/<namn>")
