@@ -32,6 +32,10 @@
     <p>Silverinnehåll: {{ result.silver_gram }} g</p>
     <p>Silverpris idag: {{ result.price_per_gram }} kr/g</p>
     <p><strong>Silvervärde: {{ result.value }} kr</strong></p>
+    <h4>1 {{ result.valor }} motsvarar</h4>
+    {% for namn, antal in result.motsvarar.items() %}
+    <p>{{ namn | capitalize }}: {{ antal }}</p>
+    {% endfor %}
 </div>
 {% endif %}
 {% endblock %}
