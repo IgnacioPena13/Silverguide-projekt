@@ -36,8 +36,8 @@ Webscraping  = "https://www.libertysilver.se/"
 | # | Datum | Tid | Fokus (preliminärt) |
 Uppstart: repo, Flask, Trello, backlogg |
 |---|---|---|---|
-| 1 | 2026-12-03 | kl 10 | Plannering , Trello, backlog |
-| 2 | 2026-12-07|kl 10 | Beräkningsfunktion + tester |
+| 1 | 2026-12-03 | kl 10 | Plannering , Trello, backlog | (x)
+| 2 | 2026-12-07|kl 10 | Beräkningsfunktion + tester | (x)
 | 3 | 2026-12-08 | kl 10| Valuta-webscraping + validering |
 | 4 | 2026-12-10|kl 10 | Mynt-sidan (formulär + resultat) |
 | 5 | 2026-12-11 |kl 10 | Cache + felhantering |
@@ -52,6 +52,7 @@ Uppstart: repo, Flask, Trello, backlogg |
 | Parameter | Typ | Beskrivning |
 |---|---|---|
 | `antal` | `int` | Antal mynt |
+| `namn` | `str` | Namn på myntet |
 | `valuta` | `str` | Valutakod, t.ex. `skilling`, `penning`, `öre`, `dilar`, `mark` |
 | `vikt` | `float` | Vikt i gram(silver) |
 | `ålder` | `int` | Myntets ålder / årtal(2026) |
@@ -134,7 +135,7 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 *Som användare vill jag fylla i ett formulär så att jag kan räkna ut värdet utan att skriva kod.*
 - [ ] Formulär med fälten antal, valuta (dropdown), vikt, ålder
 - [ ] Resultatet visas på samma sida efter att formuläret skickats
-- [ ] Sidan går att använda på mobil
+
 
 ### MS-08 – Cache
 *Som användare vill jag att sidan svarar snabbt så att jag inte behöver vänta på API:t varje gång.*
@@ -186,4 +187,11 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 5. **Testramverk** – pytest eller unittest? (Antagande: pytest) 
 Svar: beror på aktuella Python versioner som gruppen har. 
 6. **Datum och tider** för de 7 tillfällena behöver fyllas i. Svar: Ja, Avklarat. 
+
+## Sammanfattning - ProductionLog- Sprint 1 
+1. **`tickets`**- som blev klara MS- 01-04 
+2. **`backlog`**- producerat en allmän backlog för att sen ta tickets ifrån , framtida Scrum Mastern
+3. **`Mål`**- Vi ville ha en bas för projectet. Samt skapa projektet med Trello och GitHub -KLAR
+4. **`plannering`**- | 1 | 2026-12-03 | kl 10 | Plannering , Trello, backlog | KLAR  
+
 
