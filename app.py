@@ -34,7 +34,7 @@ def api():
     artal = int(data["artal"])
 
     kurs = get_silver_price_per_gram()
-    alder = 2026 - artal  # adjust to however you define alder
+    alder = artal
 
     beraknad_pris = berakna_total_varde(
         antal=antal,
