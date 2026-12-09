@@ -7,10 +7,14 @@ import cache
 @pytest.fixture(autouse=True)
 def tom_cache():
     """Töm cachen före varje test så att testerna inte påverkar varandra."""
-    cache._cache.update({
-        "silver_price": None, "price_fetched_at": 0,
-        "coins": None, "coins_fetched_at": 0,
-    })
+    cache._cache.update(
+        {
+            "silver_price": None,
+            "price_fetched_at": 0,
+            "coins": None,
+            "coins_fetched_at": 0,
+        }
+    )
 
 
 @pytest.fixture
