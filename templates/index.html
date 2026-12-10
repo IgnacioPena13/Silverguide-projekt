@@ -38,7 +38,11 @@
                 <button type="submit" class="btn btn-primary w-100">Hitta värden</button>
             </form>
 
-            {% block silverpris %}{% endblock %}
+            {% if silverpris %}
+                <p class="text-center text-muted mt-3">
+                    Aktuellt silverpris: {{ "%.2f"|format(silverpris) }} kr/gram
+                </p>
+            {% endif %}
 
         </div>
     </div>
