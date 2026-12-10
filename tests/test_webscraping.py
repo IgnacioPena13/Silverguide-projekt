@@ -170,4 +170,3 @@ def test__utan_pristabell_far_price_each_none(falsk_sajt):
 def test_kategori_anvands_i_adressen(falsk_sajt):
     webscraping.get_coins("guldmynt")
     assert falsk_sajt == ["https://www.libertysilver.se/kopa/guldmynt"]
-

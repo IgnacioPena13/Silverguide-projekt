@@ -1,0 +1,10 @@
+{% extends "index.html" %}
+
+{% block silverpris %}
+<div class="card text-center shadow-sm mt-3">
+    <div class="card-body">
+        <h2 class="card-subtitle text-body-secondary fs-6">Beräknat värde</h2>
+        <p class="card-text display-6 mb-0">{{ "%.2f"|format(result) }} kr</p>
+    </div>
+</div>
+{% endblock %}
