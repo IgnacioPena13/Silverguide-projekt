@@ -54,7 +54,7 @@ def test_fran_penningar_negativt_ska_ge_fel():
 
 
 def test_decimal_ska_ge_fel():
-    with pytest.raises(ValueError):
+    with pytest.raises(TypeError):
         till_penningar(daler=2.5)
 
 
@@ -64,7 +64,7 @@ def test_text_ska_ge_fel():
 
 
 def test_bool_ska_ge_fel():
-    with pytest.raises(ValueError):
+    with pytest.raises(TypeError):
         till_penningar(öre=True)
 
 
@@ -81,17 +81,17 @@ def test_heltal_som_strang():
 
 
 def test_fran_penningar_decimal():
-    with pytest.raises(ValueError):
+    with pytest.raises(TypeError):
         fran_penningar(2.5)
 
 
 def test_fran_penningar_text():
-    with pytest.raises(ValueError):
+    with pytest.raises(TypeError):
         fran_penningar("768")
 
 
 def test_fran_penningar_bool():
-    with pytest.raises(ValueError):
+    with pytest.raises(TypeError):
         fran_penningar(True)
 
 
