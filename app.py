@@ -6,7 +6,6 @@ from cache import cached_silver_price
 
 app = Flask(__name__)
 
-
 @app.route("/", methods=["GET", "POST"])
 def index():
     # När form skickas körs detta if-sats
@@ -23,10 +22,14 @@ def index():
             )
             response.raise_for_status()
             result = response.json()["total"]
-            return render_template("omrakning_mynt.html", result=result)
+            return render_template(
+                "omrakning_mynt.html", result=result, silverpris=cached_silver_price()
+                )
         except ValueError as exc:
             # Vid fel: tillbaka till formuläret med felmeddelande
-            return render_template("index.html", fel=str(exc))
+            return render_template(
+                "index.html", fel=str(exc), silverpris=cached_silver_price()
+                )
         except requests.RequestException:
             return render_template(
                 "index.html",
@@ -56,8 +59,6 @@ def api():
         alder=artal,
     )
     return jsonify({"total": beraknad_pris})
-
-
 
 
 @app.errorhandler(404)
