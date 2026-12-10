@@ -1,5 +1,6 @@
 from penningar import PENNINGAR_PER_VALÖR
 
+
 def validera_antal(varde):
     try:
         antal = int(varde)
