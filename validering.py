@@ -7,7 +7,7 @@ Min_alder = 0
 Max_alder = 550
 
 MINSTA_ARTAL = 1000
-STORSTA_ARTAL = 2026
+STORSTA_ARTAL = date.today().year
 STANDARD_BAS_AR = date.today().year
 
 
