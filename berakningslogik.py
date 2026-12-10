@@ -25,7 +25,7 @@ def berakna_myntvarde(valor, artal, vikt, antal=1):
     valor_nyckel = validera_valor(valor)
     artal_int = validera_artal(artal)
     vikt_float = validera_vikt(vikt)
-    antal_int = validera_antal(antal)
+    antal_int = 1 if antal is None else validera_antal(antal)
 
     # Hur många penningar motsvarar ETT mynt av vald valör?
     penning_varde = till_penningar(**{valor_nyckel: 1})
