@@ -9,10 +9,10 @@ import pytest
 
 from berakningslogik import *
 
-
 # ---------------------------------------------------------------------------
 # validera_valor (importerad via "from validering import *")
 # ---------------------------------------------------------------------------
+
 
 @pytest.mark.parametrize("indata", ["Daler", "daler", "DALER", "  daler  ", "DaLER"])
 def test_validera_valor_normaliserar_till_gemener(indata):
@@ -33,6 +33,7 @@ def test_validera_valor_ogiltig(indata):
 # ---------------------------------------------------------------------------
 # validera_artal
 # ---------------------------------------------------------------------------
+
 
 def test_validera_artal_giltigt_heltal():
     assert validera_artal(1654) == 1654
@@ -59,6 +60,7 @@ def test_validera_artal_ogiltig(indata):
 # ---------------------------------------------------------------------------
 # berakna_myntvarde
 # ---------------------------------------------------------------------------
+
 
 @pytest.fixture
 def fast_kurs():
@@ -95,10 +97,10 @@ def test_berakna_myntvarde_daler_med_antal(fast_kurs):
     antal = 5
     res = berakna_myntvarde("Daler", 1654, 2.0, antal=antal)
     forvantat = (
-        fast_kurs              # kurs
-        * 768                  # penning per daler
+        fast_kurs  # kurs
+        * 768  # penning per daler
         * antal
-        * 2.0                  # vikt
+        * 2.0  # vikt
         + (STANDARD_BAS_AR - 1654) * 10
     )
     assert res["totalt_varde"] == pytest.approx(forvantat)
@@ -150,6 +152,8 @@ def test_berakna_myntvarde_ogiltigt_antal(fast_kurs):
 
 
 def test_berakna_myntvarde_saknar_silverpris():
-    with patch("berakningslogik.get_silver_price_per_gram", return_value=None):
-        with pytest.raises(ValueError, match="silverpriset"):
-            berakna_myntvarde("Daler", 1654, 2.0, antal=1)
+    with (
+        patch("berakningslogik.get_silver_price_per_gram", return_value=None),
+        pytest.raises(ValueError, match="silverpriset"),
+    ):
+        berakna_myntvarde("Daler", 1654, 2.0, antal=1)
