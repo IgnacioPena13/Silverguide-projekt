@@ -148,7 +148,7 @@ def test_mynt_hittades_och_rubriker_utan_lank_hoppas_over(falsk_sajt):
 
 
 def test_mynt_far_alla_falt(falsk_sajt):
-    buffalo = webscraping.get_coins()[0]
+    buffalo = webscraping.get_coins()[0] # namn på falskt mynt
     assert buffalo == {
         "name": "Silver Buffalo - 1 oz",
         "url": "https://www.libertysilver.se/kopa/produkt/silverbuffalo",
