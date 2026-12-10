@@ -1,5 +1,6 @@
-from flask import Flask, jsonify, render_template, request, url_for
-from validering import validera_alder, validera_vikt, validera_valor
+from flask import Flask, render_template, request
+
+from validering import validera_alder, validera_valor, validera_vikt
 
 app = Flask(__name__)
 
