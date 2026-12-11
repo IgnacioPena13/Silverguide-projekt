@@ -7,7 +7,7 @@ Hålls utanför app.py så att logiken kan testas separat.
 from berakning import berakna_total_varde
 from penningar import till_penningar
 from validering import *
-from webscraping import get_silver_price_per_gram
+from cache import cached_silver_price
 
 
 def berakna_myntvarde(valor, artal, vikt, antal=1):
@@ -30,7 +30,7 @@ def berakna_myntvarde(valor, artal, vikt, antal=1):
     # Hur många penningar motsvarar ETT mynt av vald valör?
     penning_varde = till_penningar(**{valor_nyckel: 1})
 
-    kurs = get_silver_price_per_gram()
+    kurs = cached_silver_price()
     if kurs is None:
         raise ValueError("Kunde inte hämta silverpriset just nu. Försök igen senare.")
 

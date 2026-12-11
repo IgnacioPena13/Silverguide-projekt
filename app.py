@@ -62,11 +62,6 @@ def api():
     )
 
 
-@app.route("/api/hej/<namn>")
-def hej(namn):
-    return jsonify({"hälsning": f"Hej {namn}"})
-
-
 @app.errorhandler(404)
 def finns_inte(e):
     return render_template("400.html", fel="Sidan hittades inte"), 404
