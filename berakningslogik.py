@@ -7,7 +7,7 @@ Hålls utanför app.py så att logiken kan testas separat.
 from berakning import berakna_total_varde
 from penningar import till_penningar
 from validering import *
-from cache import cached_silver_price, get_silver_price_per_gram
+from cache import cached_silver_price
 
 
 def berakna_myntvarde(valor, artal, vikt, antal=1):
