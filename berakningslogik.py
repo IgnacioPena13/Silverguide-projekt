@@ -3,11 +3,13 @@
 Kombinerar validering, penningomvandling, silverpris och berakning.
 Hålls utanför app.py så att logiken kan testas separat.
 """
+
 from datetime import date
+
 from berakning import berakna_total_varde
+from cache import cached_silver_price
 from penningar import till_penningar
 from validering import *
-from cache import cached_silver_price
 
 
 def berakna_myntvarde(valor, artal, vikt, antal=1):
@@ -42,9 +44,9 @@ def berakna_myntvarde(valor, artal, vikt, antal=1):
         penning=penning_varde,
         bas_ar=STANDARD_BAS_AR,
     )
-    
+
     alderspaslag = (date.today().year - artal_int) * 10
-    
+
     metallvärde = totalt - alderspaslag
 
     return {
@@ -55,6 +57,6 @@ def berakna_myntvarde(valor, artal, vikt, antal=1):
         "penning": penning_varde,
         "silverpris_sek_per_gram": kurs,
         "totalt_varde": totalt,
-        'alderspaslag': alderspaslag,
-        'metallvarde': metallvärde
+        "alderspaslag": alderspaslag,
+        "metallvarde": metallvärde,
     }
