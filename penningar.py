@@ -8,6 +8,23 @@ PENNINGAR_PER_VALÖR = {
     "penning": 1,
 }
 
+# 1790 års myntordning + riksdaler (1 daler/riksdaler = 48 skilling = 768 penningar)
+EXTRA_VALÖRER = {
+    "riksdaler": 768,
+    "skilling": 16,
+}
+
+ALLA_VALÖRER = {**PENNINGAR_PER_VALÖR, **EXTRA_VALÖRER}
+SILVERVIKT_DALER_GRAM = 24.83
+
+
+def silvervikt_per_mynt(valör):
+    """Räknar ut silvervikten i gram för ett mynt utifrån 1 daler = 24,83 g."""
+    nyckel = str(valör or "").strip().lower()
+    if nyckel not in ALLA_VALÖRER:
+        raise ValueError(f"Okänd valör: '{valör}'.")
+    return (ALLA_VALÖRER[nyckel] / 768) * SILVERVIKT_DALER_GRAM
+
 
 def _tolka_heltal(valör_namn, råvärde):
     if råvärde is None:
@@ -45,7 +62,16 @@ def _tolka_heltal(valör_namn, råvärde):
 
 
 def till_penningar(
-    daler=0, mark=0, ferding=0, öre=0, örtug=0, fyrk=0, penning=0, **okända_valörer
+    daler=0,
+    mark=0,
+    ferding=0,
+    öre=0,
+    örtug=0,
+    fyrk=0,
+    penning=0,
+    skilling=0,
+    riksdaler=0,
+    **okända_valörer,
 ):
     if okända_valörer:
         namn = ", ".join(okända_valörer)
@@ -59,11 +85,13 @@ def till_penningar(
         "örtug": örtug,
         "fyrk": fyrk,
         "penning": penning,
+        "skilling": skilling,
+        "riksdaler": riksdaler,
     }
     totalt = 0
     for namn, råvärde in valörer.items():
         antal = _tolka_heltal(namn, råvärde)
-        totalt += antal * PENNINGAR_PER_VALÖR[namn]
+        totalt += antal * ALLA_VALÖRER[namn]
     return totalt
 
 
