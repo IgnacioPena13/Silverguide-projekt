@@ -42,6 +42,10 @@ def berakna_myntvarde(valor, artal, vikt, antal=1):
         penning=penning_varde,
         bas_ar=STANDARD_BAS_AR,
     )
+    
+    alderspaslag = date.today().year - artal_int * 10
+    
+    metallvärde = totalt - alderspaslag
 
     return {
         "valor": valor_nyckel.capitalize(),
@@ -51,4 +55,6 @@ def berakna_myntvarde(valor, artal, vikt, antal=1):
         "penning": penning_varde,
         "silverpris_sek_per_gram": kurs,
         "totalt_varde": totalt,
+        'alderspåslag':alderspaslag,
+        'metallvärde':metallvärde
     }
