@@ -16,6 +16,7 @@ def index():
                 vikt=request.form.get("vikt"),
                 antal=request.form.get("antal"),
             )
+        
         except ValueError as exc:
             return render_template("index.html", fel=str(exc))
         except requests.RequestException:
