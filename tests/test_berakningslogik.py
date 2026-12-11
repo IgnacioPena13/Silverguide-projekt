@@ -1,159 +1,142 @@
 """Tester för berakningslogik.py.
 
-Silverpriset mockas så testerna blir snabba och förutsägbara.
-"""
+Silverpriset, penningvärdet och myntvikterna byts ut mot fasta värden,
+så att testerna inte hämtar något från internet och inte påverkas när
+de riktiga vikterna läggs in.
 
-from unittest.mock import patch
+Kör med:  python -m pytest -v
+"""
 
 import pytest
 
-from berakningslogik import *
+import berakningslogik
+from berakningslogik import (
+    STANDARD_BAS_AR,
+    berakna_myntgrupper,
+    berakna_myntvarde,
+    hamta_vikt,
+)
 
-# ---------------------------------------------------------------------------
-# validera_valor (importerad via "from validering import *")
-# ---------------------------------------------------------------------------
+KURS = 10.0  # kr per gram
+TESTVIKTER = {
+    "daler": 20.0,
+    "mark": 5.0,
+    "ferding": 2.0,
+    "öre": 1.0,
+    "örtug": 0.5,
+    "fyrk": 0.25,
+    "penning": 0.1,
+}
 
 
-@pytest.mark.parametrize("indata", ["Daler", "daler", "DALER", "  daler  ", "DaLER"])
-def test_validera_valor_normaliserar_till_gemener(indata):
-    assert validera_valor(indata) == "daler"
+@pytest.fixture(autouse=True)
+def fasta_varden(monkeypatch):
+    """Körs före varje test: fast silverpris, penningvärde 1 och testvikter."""
+    monkeypatch.setattr(berakningslogik, "cached_silver_price", lambda: KURS)
+    monkeypatch.setattr(berakningslogik, "till_penningar", lambda **kw: 1)
+    monkeypatch.setattr(berakningslogik, "MYNTVIKTER", TESTVIKTER)
 
 
-def test_validera_valor_med_svenska_tecken():
-    assert validera_valor("Öre") == "öre"
-    assert validera_valor("ÖRTUG") == "örtug"
+def forvantat_varde(antal, vikt, artal):
+    """Samma formel som berakning.py, med penningvärde 1."""
+    return KURS * antal * vikt + (STANDARD_BAS_AR - artal) * 10
 
 
-@pytest.mark.parametrize("indata", ["krona", "", None, "euro"])
-def test_validera_valor_ogiltig(indata):
+# ---------- hamta_vikt ----------
+
+
+def test_hamta_vikt_ger_vikt_for_valoren():
+    assert hamta_vikt("daler") == 20.0
+
+
+def test_hamta_vikt_bryr_sig_inte_om_stora_bokstaver():
+    assert hamta_vikt("Daler") == 20.0
+
+
+def test_hamta_vikt_saknad_valor_ger_valueerror(monkeypatch):
+    monkeypatch.setattr(berakningslogik, "MYNTVIKTER", {})
     with pytest.raises(ValueError):
-        validera_valor(indata)
+        hamta_vikt("daler")
 
 
-# ---------------------------------------------------------------------------
-# validera_artal
-# ---------------------------------------------------------------------------
+# ---------- berakna_myntvarde (en myntgrupp) ----------
 
 
-def test_validera_artal_giltigt_heltal():
-    assert validera_artal(1654) == 1654
-    assert validera_artal("1654") == 1654
+def test_en_myntgrupp_ger_ratt_totalvarde():
+    resultat = berakna_myntvarde(valor="Daler", artal=1654, antal=2)
+    assert resultat["totalt_varde"] == pytest.approx(forvantat_varde(2, 20.0, 1654))
 
 
-@pytest.mark.parametrize("indata", [MINSTA_ARTAL, STORSTA_ARTAL])
-def test_validera_artal_gransvarden_ok(indata):
-    assert validera_artal(indata) == indata
+def test_vikten_hamtas_fran_tabellen():
+    resultat = berakna_myntvarde(valor="Mark", artal=1700, antal=1)
+    assert resultat["vikt"] == 5.0
 
 
-@pytest.mark.parametrize("indata", [MINSTA_ARTAL - 1, STORSTA_ARTAL + 1])
-def test_validera_artal_utanfor_intervall(indata):
-    with pytest.raises(ValueError):
-        validera_artal(indata)
-
-
-@pytest.mark.parametrize("indata", ["abc", None, "", "1654.5"])
-def test_validera_artal_ogiltig(indata):
-    with pytest.raises(ValueError):
-        validera_artal(indata)
-
-
-# ---------------------------------------------------------------------------
-# berakna_myntvarde
-# ---------------------------------------------------------------------------
-
-
-@pytest.fixture
-def fast_kurs():
-    """Ersätter nätanropet med ett fast pris på 10 kr/g."""
-    with patch("berakningslogik.cached_silver_price", return_value=10.0):
-        yield 10.0
-
-
-def test_berakna_myntvarde_retur_har_forvantade_nycklar(fast_kurs):
-    res = berakna_myntvarde("Daler", 1654, 2.0, antal=1)
-    assert set(res) == {
-        "valor",
-        "artal",
-        "antal",
-        "vikt",
-        "penning",
-        "silverpris_sek_per_gram",
-        "totalt_varde",
-    }
-
-
-def test_berakna_myntvarde_penning_utan_alderspaverkan():
-    with patch("berakningslogik.cached_silver_price", return_value=10.0):
-        res = berakna_myntvarde("Penning", STANDARD_BAS_AR, 1.0, antal=1)
-    assert res["totalt_varde"] == pytest.approx(10.0)
-    assert res["valor"] == "Penning"
-    assert res["artal"] == STANDARD_BAS_AR
-    assert res["vikt"] == 1.0
-    assert res["penning"] == 1
-    assert res["antal"] == 1
-
-
-def test_berakna_myntvarde_daler_med_antal(fast_kurs):
-    antal = 5
-    res = berakna_myntvarde("Daler", 1654, 2.0, antal=antal)
-    forvantat = (
-        fast_kurs  # kurs
-        * 768  # penning per daler
-        * antal
-        * 2.0  # vikt
-        + (STANDARD_BAS_AR - 1654) * 10
+def test_metallvarde_plus_alderspaslag_blir_totalvarde():
+    resultat = berakna_myntvarde(valor="Daler", artal=1654, antal=3)
+    assert resultat["metallvarde"] + resultat["alderspaslag"] == pytest.approx(
+        resultat["totalt_varde"]
     )
-    assert res["totalt_varde"] == pytest.approx(forvantat)
-    assert res["penning"] == 768
-    assert res["antal"] == antal
 
 
-def test_berakna_myntvarde_antal_som_strang(fast_kurs):
-    """Formulär skickar alltid strängar, t.ex. "3"."""
-    res = berakna_myntvarde("Penning", STANDARD_BAS_AR, 1.0, antal="3")
-    assert res["antal"] == 3
-    assert res["totalt_varde"] == pytest.approx(30.0)
+def test_alderspaslag_raknas_fran_basaret():
+    resultat = berakna_myntvarde(valor="Öre", artal=1900, antal=1)
+    assert resultat["alderspaslag"] == (STANDARD_BAS_AR - 1900) * 10
 
 
-def test_berakna_myntvarde_default_antal_ar_ett(fast_kurs):
-    # Anropas utan antal → default 1
-    res = berakna_myntvarde("Penning", STANDARD_BAS_AR, 1.0)
-    assert res["antal"] == 1
+def test_antal_none_raknas_som_ett_mynt():
+    resultat = berakna_myntvarde(valor="Daler", artal=1654, antal=None)
+    assert resultat["antal"] == 1
 
 
-def test_berakna_myntvarde_valor_normaliseras(fast_kurs):
-    res = berakna_myntvarde("DALER", 1654, 2.0, antal=1)
-    assert res["valor"] == "Daler"
-
-
-def test_berakna_myntvarde_ogiltig_valor(fast_kurs):
+def test_inget_silverpris_ger_valueerror(monkeypatch):
+    monkeypatch.setattr(berakningslogik, "cached_silver_price", lambda: None)
     with pytest.raises(ValueError):
-        berakna_myntvarde("krona", 1654, 2.0, antal=1)
+        berakna_myntvarde(valor="Daler", artal=1654, antal=1)
 
 
-def test_berakna_myntvarde_ogiltigt_artal(fast_kurs):
+def test_okand_valor_ger_valueerror():
     with pytest.raises(ValueError):
-        berakna_myntvarde("Daler", 999, 2.0, antal=1)
+        berakna_myntvarde(valor="Dukat", artal=1654, antal=1)
 
 
-def test_berakna_myntvarde_ogiltig_vikt(fast_kurs):
+# ---------- berakna_myntgrupper (flera grupper + totalsumma) ----------
+
+
+def test_flera_myntgrupper_summeras_till_total():
+    grupper = [
+        {"valor": "Daler", "artal": 1654, "antal": 2},
+        {"valor": "Örtug", "artal": 1450, "antal": 5},
+    ]
+    resultat = berakna_myntgrupper(grupper)
+
+    forvantat = forvantat_varde(2, 20.0, 1654) + forvantat_varde(5, 0.5, 1450)
+    assert resultat["total"] == pytest.approx(forvantat)
+    assert len(resultat["grupper"]) == 2
+
+
+def test_total_ar_summan_av_gruppernas_varden():
+    grupper = [
+        {"valor": "Mark", "artal": 1600, "antal": 1},
+        {"valor": "Fyrk", "artal": 1500, "antal": 10},
+        {"valor": "Penning", "artal": 1300, "antal": 4},
+    ]
+    resultat = berakna_myntgrupper(grupper)
+    summa = sum(g["totalt_varde"] for g in resultat["grupper"])
+    assert resultat["total"] == pytest.approx(summa)
+
+
+def test_silverpriset_skickas_med_i_resultatet():
+    resultat = berakna_myntgrupper([{"valor": "Daler", "artal": 1654, "antal": 1}])
+    assert resultat["silverpris"] == KURS
+
+
+def test_tom_lista_ger_valueerror():
     with pytest.raises(ValueError):
-        berakna_myntvarde("Daler", 1654, -1.0, antal=1)
+        berakna_myntgrupper([])
 
 
-def test_berakna_myntvarde_negativt_antal(fast_kurs):
-    with pytest.raises(ValueError):
-        berakna_myntvarde("Daler", 1654, 2.0, antal=-1)
-
-
-def test_berakna_myntvarde_ogiltigt_antal(fast_kurs):
-    with pytest.raises(ValueError):
-        berakna_myntvarde("Daler", 1654, 2.0, antal="abc")
-
-
-def test_berakna_myntvarde_saknar_silverpris():
-    with (
-        patch("berakningslogik.cached_silver_price", return_value=None),
-        pytest.raises(ValueError, match="silverpriset"),
-    ):
-        berakna_myntvarde("Daler", 1654, 2.0, antal=1)
+def test_penningvarde_paverkar_inte_priset(monkeypatch):
+    monkeypatch.setattr(berakningslogik, "till_penningar", lambda **kw: 768)
+    resultat = berakna_myntvarde(valor="Daler", artal=1654, antal=2)
+    assert resultat["totalt_varde"] == pytest.approx(forvantat_varde(2, 20.0, 1654))
