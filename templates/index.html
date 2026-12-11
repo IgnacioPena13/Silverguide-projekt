@@ -1,67 +1,116 @@
 {% extends "base.html" %}
 
 {% block content %}
+{% set grupper = grupper if grupper else [{"valor": "Daler", "artal": "", "antal": "1", "vikt": ""}] %}
 <div class="container">
     <div class="row justify-content-center">
-        <div class="col-12 col-md-8 col-lg-5">
+        <div class="col-12 col-md-8 col-lg-6">
 
             <form action="{{ url_for('index') }}" method="POST" class="card shadow-sm p-4">
-                <div class="mb-3">
-                    <label for="valor" class="form-label">Välj valör:</label>
-                    <select name="valor" id="valor" class="form-select">
-                        {% for v in ["Daler", "Mark", "Ferding", "Öre", "Örtug", "Fyrk", "Penning"] %}
-                        <option value="{{ v }}" {% if request.form.get("valor", "Daler") == v %}selected{% endif %}>{{ v }}</option>
-                        {% endfor %}
-                    </select>
+                <div id="myntgrupper">
+                    {% for g in grupper %}
+                    <div class="myntgrupp border rounded p-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h2 class="h6 mb-0">Myntgrupp</h2>
+                            <button type="button" class="btn btn-sm btn-outline-danger ta-bort">Ta bort</button>
+                        </div>
+
+                        <label class="form-label w-100 mb-2">Valör:
+                            <select name="valor" class="form-select">
+                                {% for v in ["Daler", "Mark", "Ferding", "Öre", "Örtug", "Fyrk", "Penning"] %}
+                                <option value="{{ v }}" {% if g.valor == v %}selected{% endif %}>{{ v }}</option>
+                                {% endfor %}
+                            </select>
+                        </label>
+
+                        <label class="form-label w-100 mb-2">Årtal:
+                            <input type="number" name="artal" class="form-control" placeholder="1654"
+                                value="{{ g.artal }}" required>
+                        </label>
+
+                        <label class="form-label w-100 mb-2">Antal mynt:
+                            <input type="number" name="antal" class="form-control" min="1" step="1"
+                                value="{{ g.antal }}" required>
+                        </label>
+                    </div>
+                    {% endfor %}
                 </div>
 
-                <div class="mb-3">
-                    <label for="artal" class="form-label">Välj årtal:</label>
-                    <input type="number" id="artal" name="artal" class="form-control" placeholder="1654" value="{{ request.form.get('artal', '') }}" required>
-                </div>
-                <div class="mb-3">
-                    <label for="antal" class="form-label">Antal mynt:</label>
-                    <input type="number" id="antal" name="antal" class="form-control" placeholder="2" min="1" step="1" value="{{ request.form.get('antal', '1') }}" required>
-                </div>
-
-                <div class="mb-3">
-                    <label for="vikt" class="form-label">Mata in myntets vikt i gram (g):</label>
-                    <input type="number" id="vikt" name="vikt" class="form-control" placeholder="23.84" step="0.01" value="{{ request.form.get('vikt', '') }}" required>
-                </div>
-
+                <button type="button" id="lagg-till" class="btn btn-outline-secondary w-100 mb-3">
+                    + Lägg till myntgrupp
+                </button>
                 <button type="submit" class="btn btn-primary w-100">Hitta värden</button>
             </form>
 
-            {% if fel is defined and fel %}
-            <div class="alert alert-danger text-center mt-3" role="alert">
-                {{ fel }}
-            </div>
+            {% if fel %}
+            <div class="alert alert-danger text-center mt-3" role="alert">{{ fel }}</div>
             {% endif %}
 
-            {% if resultat is defined and resultat is not none %}
-            <div class="card shadow-sm text-center mt-3">
+            {% if resultat %}
+            <div class="card shadow-sm mt-3">
                 <div class="card-body">
-                    <h2 class="h5">Resultat</h2>
-                    {% if resultat is mapping %}
-                        {% if resultat.valor %}<p class="mb-1">Valör: {{ resultat.valor }}</p>{% endif %}
-                        {% if resultat.antal is defined %}<p class="mb-1">Antal: {{ resultat.antal }}</p>{% endif %}
-                        {% if resultat.vikt is defined %}<p class="mb-1">Vikt: {{ resultat.vikt }} g</p>{% endif %}
-                        {% if resultat.artal is defined %}<p class="mb-1">Årtal: {{ resultat.artal }}</p>{% endif %}
-                        {% if resultat.silverpris is defined %}<p class="mb-1">Silverpris idag: {{ resultat.silverpris }} kr/g</p>{% endif %}
-                        {% if resultat.silverpris_sek_per_gram is defined %}<p class="mb-1">Silverpris idag: {{ resultat.silverpris_sek_per_gram }} kr/g</p>{% endif %}
-                        {% if resultat.metallvarde is defined %}<p class="mb-1">Metallvärde: {{ resultat.metallvarde }} kr</p>{% endif %}
-                        {% if resultat.alderspaslag is defined %}<p class="mb-1">Ålderspåslag: {{ resultat.alderspaslag }} kr</p>{% endif %}
-                        <p class="mt-2 mb-0"><strong>Totalt värde: {{ resultat.total_varde if resultat.total_varde is defined else resultat.totalt_varde }} kr</strong></p>
-                    {% else %}
-                        <p class="mb-0"><strong>Totalt värde: {{ resultat }} kr</strong></p>
-                    {% endif %}
+                    <h2 class="h5 text-center">Resultat</h2>
+                    <p class="text-center text-muted small">
+                        Silverpris idag: {{ "%.2f"|format(resultat.silverpris) }} kr/g
+                    </p>
+
+                    <table class="table table-sm align-middle">
+                        <thead>
+                            <tr>
+                                <th>Valör</th>
+                                <th>Årtal</th>
+                                <th>Antal</th>
+                                <th class="text-end">Summa</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for g in resultat.grupper %}
+                            <tr>
+                                <td>{{ g.valor }}</td>
+                                <td>{{ g.artal }}</td>
+                                <td>{{ g.antal }}</td>
+                                <td class="text-end">{{ "%.2f"|format(g.totalt_varde) }} kr</td>
+                            </tr>
+                            <tr class="small text-muted">
+                                <td colspan="4">
+                                    {{ g.antal }} st × {{ g.vikt }} g × {{ "%.3f"|format(resultat.silverpris) }} kr/g
+                                    = {{ "%.3f"|format(g.metallvarde) }} kr
+                                    + ålderspåslag {{ g.alderspaslag }} kr
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="3">Totalt</th>
+                                <th class="text-end">{{ "%.2f"|format(resultat.total) }} kr</th>
+                            </tr>
+                        </tfoot>
+                    </table>
                 </div>
             </div>
             {% endif %}
-
-            {% block silverpris %}{% endblock %}
 
         </div>
     </div>
 </div>
+
+<script>
+    // Lägg till en ny tom myntgrupp genom att kopiera den första
+    document.getElementById("lagg-till").addEventListener("click", () => {
+        const container = document.getElementById("myntgrupper");
+        const ny = container.querySelector(".myntgrupp").cloneNode(true);
+        ny.querySelectorAll("input").forEach(i => i.value = i.name === "antal" ? "1" : "");
+        ny.querySelector("select").selectedIndex = 0;
+        container.appendChild(ny);
+    });
+
+    // Ta bort en myntgrupp (men alltid minst en kvar)
+    document.getElementById("myntgrupper").addEventListener("click", (e) => {
+        if (e.target.classList.contains("ta-bort")
+            && document.querySelectorAll(".myntgrupp").length > 1) {
+            e.target.closest(".myntgrupp").remove();
+        }
+    });
+</script>
 {% endblock %}
