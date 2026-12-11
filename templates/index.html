@@ -5,44 +5,60 @@
     <div class="row justify-content-center">
         <div class="col-12 col-md-8 col-lg-5">
 
-            <form action="#" method="POST" class="card shadow-sm p-4">
+            <form action="{{ url_for('index') }}" method="POST" class="card shadow-sm p-4">
                 <div class="mb-3">
                     <label for="valor" class="form-label">Välj valör:</label>
                     <select name="valor" id="valor" class="form-select">
-                        <option value="Daler" selected>Daler</option>
-                        <option value="Mark">Mark</option>
-                        <option value="Ferding">Ferding</option>
-                        <option value="Öre">Öre</option>
-                        <option value="Örtug">Örtug</option>
-                        <option value="Fyrk">Fyrk</option>
-                        <option value="Penning">Penning</option>
+                        {% for v in ["Daler", "Mark", "Ferding", "Öre", "Örtug", "Fyrk", "Penning"] %}
+                        <option value="{{ v }}" {% if request.form.get("valor", "Daler") == v %}selected{% endif %}>{{ v }}</option>
+                        {% endfor %}
                     </select>
                 </div>
 
                 <div class="mb-3">
                     <label for="artal" class="form-label">Välj årtal:</label>
-                    <input type="number" id="artal" name="artal" class="form-control" placeholder="1654" required>
+                    <input type="number" id="artal" name="artal" class="form-control" placeholder="1654" value="{{ request.form.get('artal', '') }}" required>
                 </div>
                 <div class="mb-3">
                     <label for="antal" class="form-label">Antal mynt:</label>
-                    <input type="number" id="antal" name="antal" class="form-control" placeholder="2" min="1" step="1"
-                        required>
+                    <input type="number" id="antal" name="antal" class="form-control" placeholder="2" min="1" step="1" value="{{ request.form.get('antal', '1') }}" required>
                 </div>
 
                 <div class="mb-3">
                     <label for="vikt" class="form-label">Mata in myntets vikt i gram (g):</label>
-                    <input type="number" id="vikt" name="vikt" class="form-control" placeholder="23.84" step="0.01"
-                        required>
+                    <input type="number" id="vikt" name="vikt" class="form-control" placeholder="23.84" step="0.01" value="{{ request.form.get('vikt', '') }}" required>
                 </div>
 
                 <button type="submit" class="btn btn-primary w-100">Hitta värden</button>
             </form>
 
-            {% if silverpris %}
-                <p class="text-center text-muted mt-3">
-                    Aktuellt silverpris: {{ "%.2f"|format(silverpris) }} kr/gram
-                </p>
+            {% if fel is defined and fel %}
+            <div class="alert alert-danger text-center mt-3" role="alert">
+                {{ fel }}
+            </div>
             {% endif %}
+
+            {% if resultat is defined and resultat is not none %}
+            <div class="card shadow-sm text-center mt-3">
+                <div class="card-body">
+                    <h2 class="h5">Resultat</h2>
+                    {% if resultat is mapping %}
+                        {% if resultat.valor %}<p class="mb-1">Valör: {{ resultat.valor }}</p>{% endif %}
+                        {% if resultat.antal is defined %}<p class="mb-1">Antal: {{ resultat.antal }}</p>{% endif %}
+                        {% if resultat.vikt is defined %}<p class="mb-1">Vikt: {{ resultat.vikt }} g</p>{% endif %}
+                        {% if resultat.artal is defined %}<p class="mb-1">Årtal: {{ resultat.artal }}</p>{% endif %}
+                        {% if resultat.silverpris is defined %}<p class="mb-1">Silverpris idag: {{ resultat.silverpris }} kr/g</p>{% endif %}
+                        {% if resultat.silverpris_sek_per_gram is defined %}<p class="mb-1">Silverpris idag: {{ resultat.silverpris_sek_per_gram }} kr/g</p>{% endif %}
+                        {% if resultat.metallvarde is defined %}<p class="mb-1">Metallvärde: {{ resultat.metallvarde }} kr</p>{% endif %}
+                        {% if resultat.alderspaslag is defined %}<p class="mb-1">Ålderspåslag: {{ resultat.alderspaslag }} kr</p>{% endif %}
+                        <p class="mt-2 mb-0"><strong>Totalt värde: {{ resultat.total_varde if resultat.total_varde is defined else resultat.totalt_varde }} kr</strong></p>
+                    {% else %}
+                        <p class="mb-0"><strong>Totalt värde: {{ resultat }} kr</strong></p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
             {% block silverpris %}{% endblock %}
 
         </div>

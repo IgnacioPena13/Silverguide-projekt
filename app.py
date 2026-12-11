@@ -1,65 +1,65 @@
 import requests
-from flask import Flask, jsonify, render_template, request, url_for
+from flask import Flask, jsonify, render_template, request
 
-from berakning import berakna_total_varde
-from cache import cached_silver_price
+from berakningslogik import berakna_myntvarde
 
 app = Flask(__name__)
 
 
 @app.route("/", methods=["GET", "POST"])
 def index():
-    # När form skickas körs detta if-sats
     if request.method == "POST":
         try:
-            payload = {
-                "valor": request.form.get("valor"),
-                "vikt": request.form.get("vikt"),
-                "artal": request.form.get("artal"),
-                "antal": request.form.get("antal"),
-            }
-            response = requests.post(
-                url_for("api", _external=True), json=payload, timeout=5
-            )
-            response.raise_for_status()
-            result = response.json()["total"]
-            return render_template(
-                "omrakning_mynt.html", result=result, silverpris=cached_silver_price()
+            resultat = berakna_myntvarde(
+                valor=request.form.get("valor"),
+                artal=request.form.get("artal"),
+                vikt=request.form.get("vikt"),
+                antal=request.form.get("antal"),
             )
         except ValueError as exc:
-            # Vid fel: tillbaka till formuläret med felmeddelande
-            return render_template(
-                "index.html", fel=str(exc), silverpris=cached_silver_price()
-            )
+            return render_template("index.html", fel=str(exc))
         except requests.RequestException:
             return render_template(
                 "index.html",
                 fel="Kunde inte hämta silverpriset just nu. Försök igen senare.",
             )
-    return render_template("index.html", silverpris=cached_silver_price())
+        return render_template("index.html", resultat=resultat)
+
+    return render_template("index.html")
 
 
-@app.route("/api/mynt", methods=["POST"])
+@app.route("/api/mynt", methods=["GET", "POST"])
 def api():
-    data = request.get_json()
-    try:
-        antal = int(data["antal"])
-        vikt = float(data["vikt"])
-        artal = int(data["artal"])
-    except (KeyError, TypeError, ValueError):
-        return jsonify({"error": "Ogiltig värden"}), 400
-
-    kurs = cached_silver_price()
-    if kurs is None:
-        return jsonify({"fel": "Kunde inte hämta silverpriset just nu"}), 503
-
-    beraknad_pris = berakna_total_varde(
-        antal=antal,
-        kurs=kurs,
-        vikt=vikt,
-        alder=artal,
+    data = (
+        request.args
+        if request.method == "GET"
+        else (request.get_json(silent=True) or {})
     )
-    return jsonify({"total": beraknad_pris})
+    valor = data.get("valor") or data.get("valuta") or "Daler"
+    artal = data.get("artal") or data.get("alder")
+    vikt = data.get("vikt")
+    antal = data.get("antal", 1)
+
+    try:
+        resultat = berakna_myntvarde(
+            valor=valor,
+            artal=artal,
+            vikt=vikt,
+            antal=antal,
+        )
+    except ValueError as exc:
+        return jsonify({"fel": str(exc)}), 400
+    except requests.RequestException:
+        return jsonify({"fel": "Kunde inte hämta silverpriset just nu."}), 503
+
+    return jsonify(
+        {
+            "total": resultat["totalt_varde"],
+            "total_varde": resultat["totalt_varde"],
+            "silverpris": resultat["silverpris_sek_per_gram"],
+            **resultat,
+        }
+    )
 
 
 @app.errorhandler(404)

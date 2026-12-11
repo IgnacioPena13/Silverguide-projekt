@@ -65,7 +65,7 @@ def test_validera_artal_ogiltig(indata):
 @pytest.fixture
 def fast_kurs():
     """Ersätter nätanropet med ett fast pris på 10 kr/g."""
-    with patch("berakningslogik.get_silver_price_per_gram", return_value=10.0):
+    with patch("berakningslogik.cached_silver_price", return_value=10.0):
         yield 10.0
 
 
@@ -83,7 +83,7 @@ def test_berakna_myntvarde_retur_har_forvantade_nycklar(fast_kurs):
 
 
 def test_berakna_myntvarde_penning_utan_alderspaverkan():
-    with patch("berakningslogik.get_silver_price_per_gram", return_value=10.0):
+    with patch("berakningslogik.cached_silver_price", return_value=10.0):
         res = berakna_myntvarde("Penning", STANDARD_BAS_AR, 1.0, antal=1)
     assert res["totalt_varde"] == pytest.approx(10.0)
     assert res["valor"] == "Penning"
@@ -153,7 +153,7 @@ def test_berakna_myntvarde_ogiltigt_antal(fast_kurs):
 
 def test_berakna_myntvarde_saknar_silverpris():
     with (
-        patch("berakningslogik.get_silver_price_per_gram", return_value=None),
+        patch("berakningslogik.cached_silver_price", return_value=None),
         pytest.raises(ValueError, match="silverpriset"),
     ):
         berakna_myntvarde("Daler", 1654, 2.0, antal=1)
