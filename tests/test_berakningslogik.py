@@ -79,6 +79,9 @@ def test_berakna_myntvarde_retur_har_forvantade_nycklar(fast_kurs):
         "penning",
         "silverpris_sek_per_gram",
         "totalt_varde",
+        "metallvarde",
+        "alderspaslag",
+        "total_vikt"
     }
 
 
@@ -98,7 +101,6 @@ def test_berakna_myntvarde_daler_med_antal(fast_kurs):
     res = berakna_myntvarde("Daler", 1654, 2.0, antal=antal)
     forvantat = (
         fast_kurs  # kurs
-        * 768  # penning per daler
         * antal
         * 2.0  # vikt
         + (STANDARD_BAS_AR - 1654) * 10

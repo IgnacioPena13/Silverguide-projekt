@@ -46,12 +46,13 @@
                         {% if resultat.valor %}<p class="mb-1">Valör: {{ resultat.valor }}</p>{% endif %}
                         {% if resultat.antal is defined %}<p class="mb-1">Antal: {{ resultat.antal }}</p>{% endif %}
                         {% if resultat.vikt is defined %}<p class="mb-1">Vikt: {{ resultat.vikt }} g</p>{% endif %}
+                        {% if resultat.total_vikt is defined %}<p class="mb-1">Total silvervikt: {{ "%.3f"|format(resultat.total_vikt) }} g</p>{% endif %}
                         {% if resultat.artal is defined %}<p class="mb-1">Årtal: {{ resultat.artal }}</p>{% endif %}
                         {% if resultat.silverpris is defined %}<p class="mb-1">Silverpris idag: {{ resultat.silverpris }} kr/g</p>{% endif %}
                         {% if resultat.silverpris_sek_per_gram is defined %}<p class="mb-1">Silverpris idag: {{ resultat.silverpris_sek_per_gram }} kr/g</p>{% endif %}
-                        {% if resultat.metallvarde is defined %}<p class="mb-1">Metallvärde: {{ resultat.metallvarde }} kr</p>{% endif %}
-                        {% if resultat.alderspaslag is defined %}<p class="mb-1">Ålderspåslag: {{ resultat.alderspaslag }} kr</p>{% endif %}
-                        <p class="mt-2 mb-0"><strong>Totalt värde: {{ resultat.total_varde if resultat.total_varde is defined else resultat.totalt_varde }} kr</strong></p>
+                        {% if resultat.metallvarde is defined %}<p class="mb-1">Metallvärde: {{ "%.2f"|format(resultat.metallvarde) }} kr</p>{% endif %}
+                        {% if resultat.alderspaslag is defined %}<p class="mb-1">Ålderspåslag: {{ "%.2f"|format(resultat.alderspaslag) }} kr</p>{% endif %}
+                        <p class="mt-2 mb-0"><strong>Totalt värde: {{ "%.2f"|format(resultat.total_varde if resultat.total_varde is defined else resultat.totalt_varde) }} kr</strong></p>
                     {% else %}
                         <p class="mb-0"><strong>Totalt värde: {{ resultat }} kr</strong></p>
                     {% endif %}
