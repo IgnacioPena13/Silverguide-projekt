@@ -54,7 +54,7 @@ def berakna_myntvarde(valor, artal, antal=1):
     alderspaslag = (STANDARD_BAS_AR - artal_int) * 10
     metallvarde = totalt - alderspaslag
 
-    total_vikt = round(vikt_float * antal_int, 3)
+
 
     return {
         "valor": valor_nyckel.capitalize(),
