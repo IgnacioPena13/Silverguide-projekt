@@ -1,7 +1,7 @@
 import requests
 from flask import Flask, jsonify, render_template, request
 
-from berakningslogik import berakna_myntvarde
+from berakningslogik import berakna_myntgrupper, berakna_myntvarde
 
 app = Flask(__name__)
 
@@ -9,20 +9,24 @@ app = Flask(__name__)
 @app.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "POST":
-        try:
-            resultat = berakna_myntvarde(
-                valor=request.form.get("valor"),
-                artal=request.form.get("artal"),
-                vikt=request.form.get("vikt"),
-                antal=request.form.get("antal"),
+        # getlist hämtar alla fält med samma namn - ett per myntgrupp
+        grupper = [
+            {"valor": v, "artal": a, "antal": n}
+            for v, a, n in zip(
+                request.form.getlist("valor"),
+                request.form.getlist("artal"),
+                request.form.getlist("antal"),
             )
-        
+        ]
+        try:
+            resultat = berakna_myntgrupper(grupper)
         except ValueError as exc:
-            return render_template("index.html", fel=str(exc))
+            return render_template("index.html", fel=str(exc), grupper=grupper)
         except requests.RequestException:
             return render_template(
                 "index.html",
                 fel="Kunde inte hämta silverpriset just nu. Försök igen senare.",
+                grupper=grupper,
             )
         return render_template("index.html", resultat=resultat)
 
@@ -38,14 +42,12 @@ def api():
     )
     valor = data.get("valor") or data.get("valuta") or "Daler"
     artal = data.get("artal") or data.get("alder")
-    vikt = data.get("vikt")
     antal = data.get("antal", 1)
 
     try:
         resultat = berakna_myntvarde(
             valor=valor,
             artal=artal,
-            vikt=vikt,
             antal=antal,
         )
     except ValueError as exc:

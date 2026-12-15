@@ -89,7 +89,8 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 ---
 
 ## Tickets
-
+---
+SPRINT1
 ### MS-01 – Flask-projekt och repo(x)
 *Som utvecklare vill jag ha ett gemensamt Flask-projekt så att alla kan arbeta i samma kodbas.*
 - [ ] Repo skapat, alla i teamet har åtkomst
@@ -114,6 +115,9 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 - [ ] Test för gränsfall (antal = 0, vikt = 0)
 - [ ] Alla tester passerar med `pytest`
 
+---
+---
+SPRINT2
 ### MS-05 – Web scraping av källsidan
 *Som användare vill jag att värdet bygger på aktuella siffror så att resultatet blir relevant.*
 - [ ] Källsidans URL dokumenterad i README
@@ -136,7 +140,9 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 - [ ] Formulär med fälten antal, valuta (dropdown), vikt, ålder
 - [ ] Resultatet visas på samma sida efter att formuläret skickats
 
-
+---
+---
+Sprint3
 ### MS-08 – Cache
 *Som användare vill jag att sidan svarar snabbt så att jag inte behöver vänta på API:t varje gång.*
 - [ ] Växelkurser sparas i cache (t.ex. Flask-Caching eller en enkel dict med tidsstämpel)
@@ -150,6 +156,9 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 - [ ] Hanterar att texten inte går att göra om till tal (t.ex. "12,50 kr" → 12.5)
 - [ ] Senast cachade värde används om det finns
 - [ ] Annars visas ett tydligt felmeddelande
+---
+---
+SPRINT4
 
 ### MS-10 – JSON-endpoint
 *Som utvecklare vill jag kunna anropa beräkningen via API så att andra program kan använda den.*
@@ -161,13 +170,21 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 - [ ] En kopia av källsidans HTML sparas i `tests/` och används i testerna (ingen nätverkstrafik)
 - [ ] Test att skrapningen hittar rätt värde i den sparade filen
 - [ ] Test av formulärflödet och JSON-endpointen
-
+---
+---
+SPRINT5
 ### MS-12 – Dynamiskt år
 - [ ] `2026` ersätts med `datetime.date.today().year`
 
 ### MS-13 – Driftsättning
 - [ ] Sidan nås via en publik URL? Osäker om detta behövs
-
+---
+---
+SPRINT6
+### MS-14 - Slutversion - Projektdokumentation
+[ ] Rätta, fixa sista som gruppen anser behöver fixas: BUGGAR, läggas till. Slutversion:Intergration 
+[ ] Skapa PowerPoint 6-slides
+[ ] Fixa README.md - Hur man startar och använder programmet.
 
 ---
 
@@ -181,7 +198,7 @@ total_värde   = valutaconvert × antal × vikt + ((2026 − ålder) × 10)
 
 ## Öppna frågor (till PO)
 1. **`ålder`** – är det myntets ålder i år eller tillverkningsår? Formeln `2026 − ålder` fungerar bara om det är **årtal**. Svar: Tillverkining året
-2. **`penning`** – vad är grundvärdet som multipliceras med växelkursen? Pris per gram (t.ex. metallpris)? Svar:
+2. **`penning`** – vad är grundvärdet som multipliceras med växelkursen? Pris per gram (t.ex. metallpris)? Svar: silverpris/gram 
 3. **Enheter** – formeln blandar värde (valuta) med ålderstillägg `× 10`. Ska tillägget också räknas om till vald valuta? Svar: Ja efter man har haft med valutaväxeln(alltså silver per gram(som ändrats i pris))
 4. **Cache** – ska den bara gälla växelkurser från webscraping (antagande i MS-08)? Svar: Ja
 5. **Testramverk** – pytest eller unittest? (Antagande: pytest) 
