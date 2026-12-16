@@ -1,3 +1,8 @@
+"""
+Den här filen innehåller information om äldre svenska myntvalörer och deras
+inbördes värden. Den används för att omvandla olika valörer till penningar
+och tillbaka, samt för att räkna ut hur mycket silver ett mynt innehåller.
+"""
 PENNINGAR_PER_VALÖR = {
     "daler": 768,
     "mark": 192,
@@ -27,6 +32,7 @@ def silvervikt_per_mynt(valör):
 
 
 def _tolka_heltal(valör_namn, råvärde):
+    """Kontrollerar att ett angivet värde är ett giltigt heltal och inte är negativt."""
     if råvärde is None:
         return 0
     if isinstance(råvärde, bool):
@@ -73,6 +79,7 @@ def till_penningar(
     riksdaler=0,
     **okända_valörer,
 ):
+    """Omvandlar olika myntvalörer till ett gemensamt värde i penningar."""
     if okända_valörer:
         namn = ", ".join(okända_valörer)
         raise ValueError(f"Okänd valör: {namn}.")
@@ -96,6 +103,7 @@ def till_penningar(
 
 
 def fran_penningar(penningar):
+    """Omvandlar ett totalt antal penningar till motsvarande antal av varje myntvalör."""
     if isinstance(penningar, bool) or not isinstance(penningar, int):
         raise TypeError("Antal penningar måste vara ett heltal.")
     if penningar < 0:

@@ -2,6 +2,10 @@
 
 {% block content %}
 {% set grupper = grupper if grupper else [{"valor": "Daler", "artal": "", "antal": "1", "vikt": ""}] %}
+<!-- Den här filen visar formuläret där användaren kan lägga till en eller flera grupper av mynt
+genom att ange valör, årtal och antal. När formuläret skickas visas en beräkning av
+myntens uppskattade värde baserat på dagens silverpris och ett eventuellt ålderspåslag.
+Användaren kan även lägga till eller ta bort myntgrupper direkt på sidan.  -->
 <div class="container">
     <div class="row justify-content-center">
         <div class="col-12 col-md-8 col-lg-6">
@@ -17,8 +21,9 @@
 
                         <label class="form-label w-100 mb-2">Valör:
                             <select name="valor" class="form-select">
-                                {% for v in ["Daler", "Riksdaler", "Mark", "Ferding", "Öre", "Skilling", "Örtug", "Fyrk", "Penning"] %}
-                                <option value="{{ v }}" {% if g.valor == v %}selected{% endif %}>{{ v }}</option>
+                                {% for v in ["Daler", "Riksdaler", "Mark", "Ferding", "Öre", "Skilling", "Örtug",
+                                "Fyrk", "Penning"] %}
+                                <option value="{{ v }}" {% if g.valor==v %}selected{% endif %}>{{ v }}</option>
                                 {% endfor %}
                             </select>
                         </label>

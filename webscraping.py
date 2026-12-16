@@ -1,3 +1,11 @@
+"""
+Den här filen hämtar silverpriser och information om silvermynt från
+Liberty Silvers webbplats. Detta görs med något som kallas web scraping,
+vilket innebär att programmet automatiskt besöker en webbplats och läser
+av information från den, ungefär som en person skulle göra manuellt.
+På så sätt kan programmet hämta aktuella priser utan att användaren
+behöver skriva in dem själv.
+"""
 import re
 
 import requests
@@ -8,11 +16,13 @@ HEADERS = {"User-Agent": "Mynt-sidan school project (contact: your-email)"}
 
 
 def parse_sek(text):
+    """Rensar bort onödiga tecken från ett pris och omvandlar det till ett tal."""
     cleaned = re.sub(r"[^\d,]", "", text)
     return float(cleaned.replace(",", ".")) if cleaned else None
 
 
 def parse_weight_grams(text):
+    """Hämtar myntets vikt från texten och omvandlar den till gram."""
     m = re.search(r"\(([\d\s,]+)\s*gram\)", text)
     if m:
         return parse_sek(m.group(1))
@@ -23,6 +33,7 @@ def parse_weight_grams(text):
 
 
 def get_spot_prices():
+    """Hämtar aktuella priser på ädelmetaller från Liberty Silvers webbplats."""
     html = requests.get(BASE + "/", headers=HEADERS, timeout=10).text
     soup = BeautifulSoup(html, "html.parser")
     table = next(
@@ -45,6 +56,7 @@ def get_spot_prices():
 
 
 def get_silver_price_per_gram():
+    """Hämtar silverpriset och returnerar det lägsta tillgängliga priset per gram."""
     silver_prices = [
         p["price_sek"]
         for p in get_spot_prices()
@@ -54,6 +66,7 @@ def get_silver_price_per_gram():
 
 
 def get_coins(category="silvermynt"):
+    """Hämtar information om silvermynt, exempelvis namn, vikt och priser."""
     html = requests.get(f"{BASE}/kopa/{category}", headers=HEADERS, timeout=10).text
     soup = BeautifulSoup(html, "html.parser")
     coins = []
