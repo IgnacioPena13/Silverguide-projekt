@@ -17,7 +17,7 @@
 
                         <label class="form-label w-100 mb-2">Valör:
                             <select name="valor" class="form-select">
-                                {% for v in ["Daler", "Mark", "Ferding", "Öre", "Örtug", "Fyrk", "Penning"] %}
+                                {% for v in ["Daler", "Riksdaler", "Mark", "Ferding", "Öre", "Skilling", "Örtug", "Fyrk", "Penning"] %}
                                 <option value="{{ v }}" {% if g.valor == v %}selected{% endif %}>{{ v }}</option>
                                 {% endfor %}
                             </select>

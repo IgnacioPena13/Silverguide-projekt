@@ -1,6 +1,6 @@
 from datetime import date
 
-from penningar import PENNINGAR_PER_VALÖR
+from penningar import ALLA_VALÖRER
 
 # Rimligt intervall för svenska mynts präglingsår
 Min_alder = 0
@@ -14,8 +14,8 @@ STANDARD_BAS_AR = date.today().year
 def validera_valor(valor):
     """Accepterar 'Daler', 'daler', 'Öre', 'öre' osv."""
     nyckel = str(valor or "").strip().lower()
-    if nyckel not in PENNINGAR_PER_VALÖR:
-        giltiga = ", ".join(n.capitalize() for n in PENNINGAR_PER_VALÖR)
+    if nyckel not in ALLA_VALÖRER:
+        giltiga = ", ".join(n.capitalize() for n in ALLA_VALÖRER)
         raise ValueError(f"Ogiltig valör: '{valor}'. Giltiga valörer: {giltiga}.")
     return nyckel
 

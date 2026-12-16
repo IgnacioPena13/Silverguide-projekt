@@ -11,7 +11,8 @@ MYNTVIKTER = {
     "mark": 6.208,
     "ferding": 1.552,
     "öre": 0.776,
-    "örtug": 0.517,
+    "örtug": 0.259,
+    "skilling": 0.517,
     "fyrk": 0.194,
     "penning": 0.032,
 }
